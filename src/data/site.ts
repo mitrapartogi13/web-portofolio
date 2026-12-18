@@ -108,46 +108,74 @@ export const site = {
     ],
   },
 
-  services: {
-    // Tech stack, from the skills and roles on LinkedIn (linkedin.com/in/mitra-partogi).
-    // icon: a key of TechIcon (brand logos from simple-icons, others from lucide).
+  stack: {
     title: ["Tech Stack", "I've Worked With"],
-    text: "The tools behind my day-to-day work: Next.js and TypeScript for the web platforms I build, and C and C++ for algorithms, problem setting and teaching.",
-    cards: [
+    text: "Three keyboards, one for each side of my work: the web platforms I ship, the AI and data work behind SENOPATI and my vision projects, and the algorithms and systems I compete in and teach.",
+    // One 3D keyboard per board: 5 keys per row, up to 3 rows (Q–T, A–G, Z–B on a real keyboard).
+    // icon: a key of TechIcon. Without a logo, `legend` is printed on the key instead.
+    // color: keycap colour (the print turns dark on light keys). note: shown while the key is down.
+    boards: [
       {
-        title: "Front End",
-        items: [
-          { name: "Next.js", icon: "nextjs" },
-          { name: "TypeScript", icon: "typescript" },
-          { name: "React", icon: "react" },
-          { name: "Web Platforms", icon: "web" },
+        title: "Web Development",
+        tab: "Web",
+        keys: [
+          { name: "Next.js", icon: "nextjs", color: "#333537", note: "Main framework for KM ITS, SPMB Jatim and this site" },
+          { name: "React", icon: "react", color: "#00b8d9", note: "The UI layer of the platforms I work on" },
+          { name: "TypeScript", icon: "typescript", color: "#2f74c0", note: "My default language for front-end work" },
+          { name: "JavaScript", icon: "javascript", color: "#ff9408", note: "The SENOPATI claim web app" },
+          { name: "Tailwind CSS", icon: "tailwind", color: "#06a5c4", note: "Styling for KM ITS, SPMB Jatim and this site" },
+          { name: "HTML", icon: "html", color: "#e34f26", note: "Semantic, accessible markup" },
+          { name: "CSS", icon: "css", color: "#663399", note: "Responsive layouts and animation" },
+          { name: "Node.js", icon: "nodejs", color: "#4c9a3c", note: "Tooling and server routes" },
+          { name: "React Query", icon: "reactquery", color: "#ff4154", note: "Server data in the SPMB Jatim apps" },
+          { name: "Flutter", icon: "flutter", color: "#0b63a8", note: "WANIGO, a waste management mobile app" },
+          { name: "Turborepo", icon: "turborepo", color: "#ff1e56", note: "The SPMB Jatim monorepo" },
+          { name: "pnpm", icon: "pnpm", color: "#f69220", note: "Workspaces for multi-app repositories" },
+          { name: "FastAPI", icon: "fastapi", color: "#009688", note: "The API behind SENOPATI" },
+          { name: "Docker", icon: "docker", color: "#2496ed", note: "Containers for SENOPATI" },
+          { name: "GitHub", icon: "github", color: "#24292f", note: "Branches, reviews and team work" },
         ],
       },
       {
-        title: "Languages",
-        items: [
-          { name: "C", icon: "c" },
-          { name: "C++", icon: "cpp" },
-          { name: "Python", icon: "python" },
-          { name: "TypeScript", icon: "typescript" },
+        title: "AI & Machine Learning",
+        tab: "AI & ML",
+        keys: [
+          { name: "Python", icon: "python", color: "#3776ab", note: "My main language for AI, vision and data" },
+          { name: "PyTorch", icon: "pytorch", color: "#ee4c2c", note: "Training deep learning models on images" },
+          { name: "NumPy", icon: "numpy", color: "#4d77cf", note: "Arrays and maths under everything else" },
+          { name: "Pandas", icon: "pandas", color: "#3a1d8a", note: "Cleaning and exploring datasets" },
+          { name: "scikit-learn", icon: "sklearn", color: "#f7931e", note: "Classic models, features and evaluation" },
+          { name: "OpenCV", icon: "opencv", color: "#5c3ee8", note: "Robot vision at Barunastra, image processing" },
+          { name: "SciPy", icon: "scipy", color: "#0054a6", note: "Scientific computing and signal work" },
+          { name: "Matplotlib", legend: "plt", color: "#11557c", note: "Plots for analysis and reports" },
+          { name: "Seaborn", legend: "sns", color: "#4c8c9b", note: "Statistical charts" },
+          { name: "Jupyter", icon: "jupyter", color: "#f37626", note: "Notebooks for experiments" },
+          { name: "LightGBM", legend: "GBM", color: "#6b9e1f", note: "Gradient boosting for data competitions" },
+          { name: "ONNX", icon: "onnx", color: "#005ced", note: "Running trained models outside PyTorch" },
+          { name: "ROS 2", icon: "ros", color: "#22314e", note: "Software for Barunastra's autonomous boat" },
+          { name: "OCR", legend: "OCR", color: "#16a085", note: "Reading scanned claim documents in SENOPATI" },
+          { name: "LLM", legend: "LLM", color: "#d6336c", note: "Checking claims against clinical rules in SENOPATI" },
         ],
       },
       {
-        title: "Algorithms & CP",
-        items: [
-          { name: "Data Structures", icon: "ds" },
-          { name: "Graph Algorithms", icon: "graph" },
-          { name: "Problem Setting", icon: "problem" },
-          { name: "Competitive Programming", icon: "cp" },
-        ],
-      },
-      {
-        title: "Systems & Linux",
-        items: [
-          { name: "Linux / Ubuntu", icon: "ubuntu" },
-          { name: "Processes & Threads", icon: "process" },
-          { name: "IPC", icon: "ipc" },
-          { name: "FUSE", icon: "fs" },
+        title: "Algorithms & Systems",
+        tab: "Algorithms",
+        keys: [
+          { name: "C", icon: "c", color: "#5c6bc0", note: "Programming Fundamentals and Operating Systems labs" },
+          { name: "C++", icon: "cpp", color: "#00599c", note: "Contests, problem setting and robot control" },
+          { name: "Bash", icon: "bash", color: "#3f9b2f", note: "Scripts and everyday automation" },
+          { name: "Linux", icon: "linux", color: "#f5b700", note: "My everyday environment" },
+          { name: "Ubuntu", icon: "ubuntu", color: "#e95420", note: "The system I work and teach on" },
+          { name: "Data Structures", icon: "ds", color: "#0e8f8a", note: "Teaching assistant at ITS" },
+          { name: "Algorithms", legend: "O(n)", color: "#7048e8", note: "Design and complexity analysis" },
+          { name: "Graphs", icon: "graph", color: "#1c7ed6", note: "Traversal, paths and trees" },
+          { name: "Competitive Programming", icon: "cp", color: "#f08c00", note: "First place at PINGFEST UNS" },
+          { name: "Problem Setting", icon: "problem", color: "#c0367a", note: "Schematics NPC, ITS" },
+          { name: "Processes", icon: "process", color: "#37475a", note: "Operating Systems assistant at ITS" },
+          { name: "Threads", icon: "threads", color: "#2b8a3e", note: "Concurrency and synchronisation" },
+          { name: "IPC", icon: "ipc", color: "#1098ad", note: "Pipes, shared memory and message queues" },
+          { name: "FUSE", icon: "fs", color: "#e0602b", note: "File systems in user space" },
+          { name: "Git", icon: "git", color: "#f03c2e", note: "Version control for every project" },
         ],
       },
     ],
