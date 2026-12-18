@@ -250,8 +250,7 @@ export const site = {
     socials: [
       { label: "GitHub", href: personalInfo.socials.github, icon: "github" },
       { label: "LinkedIn", href: personalInfo.socials.linkedin, icon: "linkedin" },
-      { label: "Instagram", href: personalInfo.socials.instagram, icon: "instagram" }, // PLACEHOLDER URL
-      { label: "X", href: personalInfo.socials.twitter, icon: "x" }, // PLACEHOLDER URL
+      { label: "Instagram", href: personalInfo.socials.instagram, icon: "instagram" },
     ],
   },
 } as const;

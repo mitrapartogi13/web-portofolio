@@ -14,7 +14,7 @@ pnpm build && pnpm start
 ## Editing content
 
 - **All copy:** `src/data/site.ts` (built from `src/data/portfolio.ts`). Items marked `DUMMY` or
-  `PLACEHOLDER` must be replaced before publishing (testimonials, the 4th project, Instagram/X URLs).
+  `PLACEHOLDER` must be replaced before publishing (testimonials).
 - **Hero photo:** `public/hero.webp` (cut-out, transparent background) plus `public/hero-mask.png`,
   its alpha mask used for the stage lights. Regenerate the mask if you change the photo.
 - **Experience, Projects, Awards:** taken from the CV. A project with `href: "#"` has no
