@@ -1,15 +1,48 @@
 import {
-  AppWindow,
   ArrowLeftRight,
   Boxes,
   FolderTree,
   Layers,
   PencilRuler,
+  Spline,
   Trophy,
   Waypoints,
   type LucideIcon,
 } from "lucide-react";
-import { siC, siCplusplus, siNextdotjs, siPython, siReact, siTypescript, siUbuntu, type SimpleIcon } from "simple-icons";
+import {
+  siC,
+  siCplusplus,
+  siCss,
+  siDocker,
+  siFastapi,
+  siFlutter,
+  siGit,
+  siGithub,
+  siGnubash,
+  siHtml5,
+  siJavascript,
+  siJupyter,
+  siLinux,
+  siNextdotjs,
+  siNodedotjs,
+  siNumpy,
+  siOnnx,
+  siOpencv,
+  siPandas,
+  siPnpm,
+  siPython,
+  siPytorch,
+  siReact,
+  siReactquery,
+  siRos,
+  siScikitlearn,
+  siScipy,
+  siTailwindcss,
+  siTurborepo,
+  siTypescript,
+  siUbuntu,
+  type SimpleIcon,
+} from "simple-icons";
 
 /** Brand logos (simple-icons, CC0) and concept icons (lucide). */
 const ICONS: Record<string, SimpleIcon | LucideIcon> = {
@@ -20,7 +53,31 @@ const ICONS: Record<string, SimpleIcon | LucideIcon> = {
   cpp: siCplusplus,
   python: siPython,
   ubuntu: siUbuntu,
-  web: AppWindow,
+  javascript: siJavascript,
+  tailwind: siTailwindcss,
+  html: siHtml5,
+  css: siCss,
+  nodejs: siNodedotjs,
+  reactquery: siReactquery,
+  flutter: siFlutter,
+  turborepo: siTurborepo,
+  pnpm: siPnpm,
+  fastapi: siFastapi,
+  docker: siDocker,
+  github: siGithub,
+  git: siGit,
+  pytorch: siPytorch,
+  numpy: siNumpy,
+  pandas: siPandas,
+  sklearn: siScikitlearn,
+  opencv: siOpencv,
+  scipy: siScipy,
+  jupyter: siJupyter,
+  onnx: siOnnx,
+  ros: siRos,
+  bash: siGnubash,
+  linux: siLinux,
+  threads: Spline,
   ds: Boxes,
   graph: Waypoints,
   problem: PencilRuler,
@@ -30,7 +87,7 @@ const ICONS: Record<string, SimpleIcon | LucideIcon> = {
   fs: FolderTree,
 };
 
-/** One-colour icon in `currentColor`, so it follows the card's hover colour. */
+/** One-colour icon in `currentColor`, so it takes the colour around it. */
 export default function TechIcon({ name, className }: { name: string; className?: string }) {
   const icon = ICONS[name];
   if (!icon) return null;

@@ -8,7 +8,7 @@ import Footer from "@/components/sections/Footer";
 import Hero from "@/components/sections/Hero";
 import Experience from "@/components/sections/Experience";
 import Projects from "@/components/sections/Projects";
-import Services from "@/components/sections/Services";
+import TechStack from "@/components/sections/TechStack";
 // import Testimonials from "@/components/sections/Testimonials";
 import Trusted from "@/components/sections/Trusted";
 import WhyWorkWithMe from "@/components/sections/WhyWorkWithMe";
@@ -22,7 +22,7 @@ export default function Home() {
         <Hero />
         <Experience />
         <WhyWorkWithMe />
-        <Services />
+        <TechStack />
         <Projects />
         <Awards />
         <Trusted />

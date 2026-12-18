@@ -89,7 +89,7 @@ export const personalInfo = {
   socials: {
     github: "https://github.com/mitrapartogi13",
     linkedin: "https://www.linkedin.com/in/mitra-partogi",
-    instagram: "https://instagram.com",
+    instagram: "https://www.instagram.com/mitrapartogiii._/",
     twitter: "https://twitter.com",
   },
 };

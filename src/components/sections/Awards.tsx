@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { site } from "@/data/site";
 import { prefersReducedMotion } from "@/lib/scroll";
+import FullPhoto from "../FullPhoto";
 import SplitText from "../SplitText";
 import Reveal from "../Reveal";
 
@@ -20,7 +20,7 @@ const FADE_OUT = `opacity 430ms ${EASE_OUT_CUBIC}`;
  * Ledger of awards. On desktop a preview card sits at 50vw and glides
  * vertically (back-out ease, slight overshoot) to centre on the hovered row;
  * it does not follow the cursor horizontally. Each newly hovered row's image
- * scales 0 → 1.05 on top of the stack. The card fades out when the pointer
+ * scales 0 → 1 on top of the stack. The card fades out when the pointer
  * leaves the list but keeps its position, so the next hover glides from there.
  */
 export default function Awards() {
@@ -51,13 +51,13 @@ export default function Awards() {
           top = i;
           layer.style.zIndex = String(++z);
           if (reduce) {
-            layer.style.transform = "scale(1.05)";
+            layer.style.transform = "scale(1)";
           } else {
             layer.style.transition = "none";
             layer.style.transform = "scale(0)";
             void layer.offsetWidth; // commit the start state before animating
             layer.style.transition = LAYER_IN;
-            layer.style.transform = "scale(1.05)";
+            layer.style.transform = "scale(1)";
           }
         }
 
@@ -117,10 +117,10 @@ export default function Awards() {
                   ref={(el) => {
                     layerRefs.current[i] = el;
                   }}
-                  className="absolute inset-0"
-                  style={{ zIndex: i === 0 ? 1 : 0, transform: `scale(${i === 0 ? 1.05 : 0})` }}
+                  className="absolute inset-0 overflow-hidden rounded-2xl bg-paper"
+                  style={{ zIndex: i === 0 ? 1 : 0, transform: `scale(${i === 0 ? 1 : 0})` }}
                 >
-                  <Image src={item.image} alt="" fill sizes="40vw" className="rounded-2xl object-cover" />
+                  <FullPhoto src={item.image} alt="" sizes="40vw" />
                 </div>
               ))}
             </div>
