@@ -9,6 +9,7 @@ name** and the site picks it up, no code change needed. Paths are listed in
 | `experience/` | Experience reel, one per role (`<year>-<role>.webp`) | 1600×1000 | WebP, quality 80–85 |
 | `projects/` | Selected Projects cards | 1600×1000 | WebP, quality 80–85 |
 | `awards/` | Awards hover preview | 1600×900 | WebP, quality 80–85 |
+| `logos/` | Trusted section, flying logos | up to 640×480, trimmed | WebP, transparent background |
 
 - Screenshots with small text or code: WebP quality 90+ or lossless.
 - PNG only for transparent cut-outs and masks (those live in `public/` root,

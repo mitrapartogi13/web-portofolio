@@ -1,29 +1,51 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { site } from "@/data/site";
 import { clamp, docTop, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
 import SplitText from "../SplitText";
 
-// Two waves of the six wordmarks (12 in all).
+// Two waves of the same logos.
+const count = site.trusted.logos.length;
 const logos = [...site.trusted.logos, ...site.trusted.logos];
-// x/y jitter in px at 1440 wide, scaled with the viewport.
-const jitter = [
-  [-110, 85], [74, 179], [89, -1], [-144, 26], [-107, 77], [-116, 103],
-  [157, 101], [154, -28], [-96, -144], [-127, -121], [-35, 73], [-96, 71],
+/**
+ * Flight lanes as [x in viewport widths, y in bands]; the headline sits between
+ * the two bands. Four neighbours always use four different corners, so the
+ * logos in focus never cover each other or the headline.
+ */
+const lanes = [
+  [-0.27, -1], [0.25, 1.02], [0.28, -0.96], [-0.28, 0.98],
+  [-0.2, -1.04], [0.28, 0.96], [0.2, -1.03], [-0.22, 1.04],
 ];
-// Start of each logo's flight on section progress; wave 2 trails wave 1.
-const starts = logos.map((_, i) => (i < 6 ? 0.07 + i * 0.056 : 0.508 + (i - 6) * 0.037));
 const FLIGHT = 0.35;
+// Start of each logo's flight on section progress, evenly spaced. The last one
+// lands just before the section ends: a logo still visible when the sticky
+// layer scrolls away would be cut off at the section's edge.
+const FIRST = 0.03;
+const LAST = 0.98 - FLIGHT;
+const starts = logos.map((_, i) => FIRST + (i / (logos.length - 1)) * (LAST - FIRST));
 
-/** Opacity peaks near z = -400 and falls off faster behind than in front. */
+/** Opacity peaks near z = -400 and reaches 0 at both ends of the flight (-2200, 1700). */
 function opacityAt(z: number) {
-  return clamp(z > -400 ? 1 - (z + 400) * 0.00042 : 1 - (-400 - z) * 0.00065);
+  return clamp(z > -400 ? 1 - (z + 400) / 2100 : 1 - (-400 - z) * 0.00065);
+}
+
+/** Distance from the screen centre to a band of logos, clear of the headline. */
+function bandOffset(vw: number, vh: number) {
+  return Math.min(vw * (vw >= 1025 ? 0.17 : vw >= 768 ? 0.23 : 0.32), vh * 0.4);
+}
+
+/** Reduced motion: one still row above the headline and one below. */
+function stillPosition(i: number) {
+  const row = i % 2;
+  const inRow = row ? Math.floor(count / 2) : Math.ceil(count / 2);
+  return [(Math.floor(i / 2) - (inRow - 1) / 2) * 0.22, row ? 1 : -1];
 }
 
 /**
  * 240vh section: sticky headline with a second sticky layer on top where
- * wordmarks fly from z = -2200 towards the viewer (perspective 5040px),
+ * logos fly from z = -2200 towards the viewer (perspective 5040px),
  * blurring by 10 × (1 − opacity).
  */
 export default function Trusted() {
@@ -39,6 +61,7 @@ export default function Trusted() {
       const section = sectionRef.current;
       if (!section) return;
       const vw = window.innerWidth;
+      const vh = window.innerHeight;
       // Re-measure when the page height changes too, not only the width:
       // the Projects filter (or a hot reload) above shifts this section.
       const key = `${vw}:${document.documentElement.scrollHeight}`;
@@ -47,16 +70,22 @@ export default function Trusted() {
         height = section.offsetHeight;
         measuredAt = key;
       }
-      const p = clamp((y - top) / (height - window.innerHeight));
-      const k = vw / 1440;
+      const p = clamp((y - top) / (height - vh));
+      const band = bandOffset(vw, vh);
       itemRefs.current.forEach((el, i) => {
         if (!el) return;
-        const t = reduce ? 0.55 : clamp((p - starts[i]) / FLIGHT);
-        const z = -2200 + 3900 * t;
-        const op = reduce ? 0.35 : opacityAt(z);
-        el.style.transform = `translate3d(${jitter[i][0] * k}px, ${jitter[i][1] * k}px, ${reduce ? 0 : z}px)`;
+        if (reduce) {
+          const [x, row] = stillPosition(i);
+          el.style.transform = `translate(-50%, -50%) translate(${x * vw}px, ${row * band}px) scale(${vw >= 768 ? 1 : 0.6})`;
+          el.style.opacity = i < count ? "1" : "0";
+          return;
+        }
+        const [x, row] = lanes[i % lanes.length];
+        const z = -2200 + 3900 * clamp((p - starts[i]) / FLIGHT);
+        const op = opacityAt(z);
+        el.style.transform = `translate(-50%, -50%) translate3d(${x * vw}px, ${row * band}px, ${z}px)`;
         el.style.opacity = String(op);
-        el.style.filter = `blur(${reduce ? 0 : 10 * (1 - op)}px)`;
+        el.style.filter = `blur(${10 * (1 - op)}px)`;
       });
     });
   }, []);
@@ -70,23 +99,26 @@ export default function Trusted() {
         />
       </div>
 
+      <ul className="sr-only">
+        {site.trusted.logos.map((l) => (
+          <li key={l.name}>{l.name}</li>
+        ))}
+      </ul>
       <div
         aria-hidden
-        className="pointer-events-none sticky top-0 z-20 -mt-[100vh] flex h-screen items-center justify-center overflow-hidden"
+        className="pointer-events-none sticky top-0 z-20 -mt-[100vh] h-screen overflow-hidden [perspective:5040px]"
       >
-        <div className="grid w-[90vw] grid-cols-3 gap-[6vw] [perspective:5040px] md:w-[82vw] md:grid-cols-5 md:gap-[3vw]">
-          {logos.map((name, i) => (
-            <div
-              key={i}
-              ref={(el) => {
-                itemRefs.current[i] = el;
-              }}
-              className="flex h-[20vw] items-center justify-center text-center text-[5vw] leading-tight tracking-[-0.01em] whitespace-pre-line opacity-0 will-change-transform md:h-[15vw] md:text-[3vw] lg:h-[8vw] lg:text-[1.9vw]"
-            >
-              {name}
-            </div>
-          ))}
-        </div>
+        {logos.map((logo, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              itemRefs.current[i] = el;
+            }}
+            className="absolute top-1/2 left-1/2 h-[18vw] w-[34vw] opacity-0 will-change-transform md:h-[11vw] md:w-[20vw] lg:h-[8vw] lg:w-[15vw]"
+          >
+            <Image src={logo.image} alt="" fill sizes="(min-width: 768px) 24vw, 45vw" className="object-contain" />
+          </div>
+        ))}
       </div>
     </section>
   );
