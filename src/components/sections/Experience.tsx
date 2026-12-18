@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Image from "next/image";
 import Snap from "lenis/snap";
 import { onLenis } from "@/lib/lenis";
 import { site } from "@/data/site";
 import { clamp, docTop, easeInOutCubic, easeOutCubic, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
+import FullPhoto from "../FullPhoto";
 import SplitText from "../SplitText";
 
 const years = site.experience.years;
@@ -85,7 +85,8 @@ export default function Experience() {
         frame.querySelectorAll<HTMLElement>("[data-card]").forEach((card, k) => {
           const inT = k === 0 ? 1 : ease(seg(k));
           const nextT = ease(seg(k + 1));
-          card.style.transform = `translateY(${(1 - inT) * 100}%)`;
+          // 102%: at exactly 100% a waiting card can show as a hairline at the edge.
+          card.style.transform = `translateY(${(1 - inT) * 102}%)`;
           card.style.filter = `brightness(${1 - 0.7 * nextT})`;
         });
         frame.querySelectorAll<HTMLElement>("[data-dot]").forEach((dot, k) => dot.classList.toggle("on", k === 0 || seg(k) >= 0.5));
@@ -446,16 +447,9 @@ function YearFrame({ year }: { year: (typeof years)[number] }) {
               key={item.name}
               data-card
               className="absolute inset-0 overflow-hidden rounded-[inherit] bg-cream will-change-transform"
-              style={{ transform: k === 0 ? "none" : "translateY(100%)" }}
+              style={{ transform: k === 0 ? "none" : "translateY(102%)" }}
             >
-              <Image
-                src={item.image}
-                alt={`${item.name} — preview`}
-                fill
-                draggable={false}
-                sizes="(min-width: 1025px) 46vw, 80vw"
-                className="object-cover"
-              />
+              <FullPhoto src={item.image} alt={`${item.name} — preview`} sizes="(min-width: 1025px) 46vw, 80vw" />
             </div>
           ))}
         </div>

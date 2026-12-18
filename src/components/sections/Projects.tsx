@@ -221,7 +221,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const body = (
     <>
       <div
-        className="proj-media relative aspect-[16/10] overflow-hidden rounded-[var(--r)] bg-paper [--r:3vw] lg:[--r:1.667vw]"
+        className="proj-media relative aspect-[2/1] overflow-hidden rounded-[var(--r)] bg-paper [--r:3vw] lg:[--r:1.667vw]"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
         onPointerLeave={() => setHover(false)}
         onPointerMove={move}
