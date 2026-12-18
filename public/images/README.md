@@ -9,7 +9,7 @@ name** and the site picks it up, no code change needed. Paths are listed in
 | `experience/` | Experience reel, one per role (`<year>-<role>.webp`) | 1600×1000 | WebP, quality 80–85 |
 | `projects/` | Selected Projects cards (2:1 box, crops to fill) | 1600×800 | WebP, quality 80–85 |
 | `awards/` | Awards hover preview | 1600×900 | WebP, quality 80–85 |
-| `logos/` | Trusted section, flying logos | up to 640×480, trimmed | WebP, transparent background |
+| `logos/` | Trusted section, flying logos (each `name.webp` has a pre-blurred `name-blur.webp`) | up to 640×480, trimmed | WebP, transparent background |
 
 - Experience and Awards photos can have any shape: they are shown whole, with a blurred
   copy filling the rest of the box (`src/components/FullPhoto.tsx`).

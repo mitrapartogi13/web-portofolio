@@ -7,7 +7,7 @@
  * - one canvas for every board, and only boards on screen are drawn;
  * - frames are drawn only while something moves, then the loop stops;
  * - the pixel ratio (and, last, the shadows) step down on slow devices.
- * Loaded on demand by TechStack.tsx, so three.js is not in the first bundle.
+ * Loaded by TechStack.tsx once the page is idle, so three.js is not in the first bundle.
  */
 import {
   Box3,
@@ -186,7 +186,15 @@ export async function createKeyboards(
   const font = getComputedStyle(document.body).fontFamily;
   const [cap, legends] = await Promise.all([
     loadKeycap(),
-    document.fonts.ready.then(() => Promise.all(defs.map((d) => Promise.all(d.keys.map((k) => legendTexture(k, font)))))),
+    // One board at a time, with a pause between, so the page stays responsive.
+    document.fonts.ready.then(async () => {
+      const out: CanvasTexture[][] = [];
+      for (const d of defs) {
+        out.push(await Promise.all(d.keys.map((k) => legendTexture(k, font))));
+        await breathe();
+      }
+      return out;
+    }),
   ]);
 
   await breathe();

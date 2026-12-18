@@ -19,6 +19,20 @@ const columns = [0, 1].map((c) => {
 const GEO =
   "absolute top-[calc(50vh_-_30vw)] left-[58vw] h-[250vw] w-[200vw] -translate-x-1/2 md:top-[calc(50vh_-_28vw)] md:left-[62vw] md:h-[190vw] md:w-[160vw] lg:top-[-16vh] lg:left-[57vw] lg:h-[180vh] lg:w-[180vw]";
 
+// The same silhouette, blurred once (public/hero-shadow.png, padded 48px left
+// and right so "contain" keeps the scale). A live CSS blur here cost frames
+// on every scroll step while the card shrinks.
+const SHADOW: CSSProperties = {
+  maskImage: "url(/hero-shadow.png)",
+  WebkitMaskImage: "url(/hero-shadow.png)",
+  maskSize: "contain",
+  WebkitMaskSize: "contain",
+  maskPosition: "center",
+  WebkitMaskPosition: "center",
+  maskRepeat: "no-repeat",
+  WebkitMaskRepeat: "no-repeat",
+};
+
 // Alpha mask of the cut-out (public/hero-mask.png, 15 KB) so lights only
 // touch the subject. Sized/positioned like the object-contain photo.
 const SILHOUETTE: CSSProperties = {
@@ -99,6 +113,9 @@ export default function Hero() {
       }
       const p = clamp((y - top) / (2 * window.innerHeight));
       card.style.transform = `scale(${1 - 0.5 * easeInOutCubic(p)})`;
+      // The wall drifts only once the card has started to uncover it. While
+      // hidden it would still make the browser redraw the screen every frame.
+      section.toggleAttribute("data-wall-on", p > 0.001 && y < top + section.offsetHeight);
     });
   }, []);
 
@@ -181,8 +198,8 @@ export default function Hero() {
         <div aria-hidden className={`${GEO} intro-photo`}>
           <div data-depth="30" className="absolute inset-0 will-change-transform">
             <div
-              className="absolute inset-0 translate-x-[1.2vw] translate-y-[0.8vw] scale-[1.03] bg-fg opacity-[0.16] blur-[36px]"
-              style={SILHOUETTE}
+              className="absolute inset-0 translate-x-[1.2vw] translate-y-[0.8vw] scale-[1.03] bg-fg opacity-[0.16]"
+              style={SHADOW}
             />
           </div>
         </div>

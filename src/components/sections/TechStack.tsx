@@ -21,7 +21,7 @@ const CODES = [..."QWERTASDFGZXCVB"].map((k) => `Key${k}`);
  * Tech stack as three 3D keyboards, one full screen each. Scrolling (or the
  * tabs) slides the next keyboard in and its keys rain down into place. Hover,
  * tap or type to press a key; its name and note appear behind the board.
- * three.js loads only when the section is near. Until then, and without
+ * three.js loads once the page is idle, or as soon as the section is near. Until then, and without
  * WebGL, the same tools show as a plain list.
  */
 export default function TechStack() {
@@ -74,6 +74,19 @@ export default function TechStack() {
         console.warn("3D keyboard unavailable, showing the list instead", error); // the list stays
       }
     };
+
+    // Build the keyboards while the browser is idle after the page has loaded,
+    // so the work never lands in the middle of someone's scroll. Scrolling
+    // close to the section still starts it right away.
+    let idle = 0;
+    const whenIdle = () => {
+      const run = () => !requested && void load();
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(run, { timeout: 4000 })
+        : window.setTimeout(run, 2000);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
 
     const unsubscribe = subscribeScroll((y) => {
       const vh = window.innerHeight;
@@ -140,6 +153,9 @@ export default function TechStack() {
 
     return () => {
       gone = true;
+      window.removeEventListener("load", whenIdle);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       unsubscribe();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerdown", onDown);

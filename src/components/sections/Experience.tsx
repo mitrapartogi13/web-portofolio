@@ -87,7 +87,10 @@ export default function Experience() {
           const nextT = ease(seg(k + 1));
           // 102%: at exactly 100% a waiting card can show as a hairline at the edge.
           card.style.transform = `translateY(${(1 - inT) * 102}%)`;
-          card.style.filter = `brightness(${1 - 0.7 * nextT})`;
+          // A dark layer over the card, not a filter: a filter would repaint
+          // the photo and its blurred backdrop on every scroll step.
+          const shade = card.lastElementChild as HTMLElement | null;
+          if (shade) shade.style.opacity = String(0.7 * nextT);
         });
         frame.querySelectorAll<HTMLElement>("[data-dot]").forEach((dot, k) => dot.classList.toggle("on", k === 0 || seg(k) >= 0.5));
       });
@@ -450,6 +453,7 @@ function YearFrame({ year }: { year: (typeof years)[number] }) {
               style={{ transform: k === 0 ? "none" : "translateY(102%)" }}
             >
               <FullPhoto src={item.image} alt={`${item.name} — preview`} sizes="(min-width: 1025px) 46vw, 80vw" />
+              <div aria-hidden className="absolute inset-0 bg-black opacity-0" />
             </div>
           ))}
         </div>

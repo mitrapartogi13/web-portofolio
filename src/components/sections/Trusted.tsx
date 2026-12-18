@@ -46,7 +46,7 @@ function stillPosition(i: number) {
 /**
  * 240vh section: sticky headline with a second sticky layer on top where
  * logos fly from z = -2200 towards the viewer (perspective 5040px),
- * blurring by 10 × (1 − opacity).
+ * coming into focus as they near the front.
  */
 export default function Trusted() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -78,6 +78,7 @@ export default function Trusted() {
           const [x, row] = stillPosition(i);
           el.style.transform = `translate(-50%, -50%) translate(${x * vw}px, ${row * band}px) scale(${vw >= 768 ? 1 : 0.6})`;
           el.style.opacity = i < count ? "1" : "0";
+          (el.lastElementChild as HTMLElement | null)?.style.setProperty("opacity", "1");
           return;
         }
         const [x, row] = lanes[i % lanes.length];
@@ -85,7 +86,10 @@ export default function Trusted() {
         const op = opacityAt(z);
         el.style.transform = `translate(-50%, -50%) translate3d(${x * vw}px, ${row * band}px, ${z}px)`;
         el.style.opacity = String(op);
-        el.style.filter = `blur(${10 * (1 - op)}px)`;
+        // Depth of field without a live blur filter: the sharp logo fades in
+        // over its pre-blurred twin (public/images/logos/*-blur.webp).
+        const sharp = el.lastElementChild as HTMLElement | null;
+        if (sharp) sharp.style.opacity = String(clamp((op - 0.35) / 0.6));
       });
     });
   }, []);
@@ -116,7 +120,16 @@ export default function Trusted() {
             }}
             className="absolute top-1/2 left-1/2 h-[18vw] w-[34vw] opacity-0 will-change-transform md:h-[11vw] md:w-[20vw] lg:h-[8vw] lg:w-[15vw]"
           >
-            <Image src={logo.image} alt="" fill sizes="(min-width: 768px) 24vw, 45vw" className="object-contain" />
+            <Image
+              src={logo.image.replace(".webp", "-blur.webp")}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 12vw, 22vw"
+              className="scale-[1.12] object-contain"
+            />
+            <div className="absolute inset-0 opacity-0">
+              <Image src={logo.image} alt="" fill sizes="(min-width: 768px) 24vw, 45vw" className="object-contain" />
+            </div>
           </div>
         ))}
       </div>

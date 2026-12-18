@@ -45,7 +45,7 @@ pnpm build && pnpm start
   reel follows a spring. Each year's `accent` colours its glow, rail, dots and watermark; the
   centre frame tilts towards the cursor. `InViewObserver` also picks up headings mounted later.
 - Tech Stack is three 3D keyboards, one screen each (`src/components/keyboard/engine.ts`, plain
-  three.js). three.js loads only when the section is near, frames are drawn only while something
+  three.js). three.js loads once the page is idle (or when the section is near), frames are drawn only while something
   moves, and the resolution steps down on slow devices. Without WebGL the same tools show as a list.
   Keycap mesh and sounds are from Naresh Khatri's MIT-licensed 3d-portfolio; keep
   `public/keyboard/LICENSE.txt`.

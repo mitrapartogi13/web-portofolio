@@ -100,6 +100,11 @@ html.lenis body {
 .wall-col {
   animation: wall-up var(--wall-dur) linear infinite;
   animation-delay: var(--wall-delay);
+  animation-play-state: paused;
+}
+/* Hero.tsx sets this once the card starts to uncover the wall. */
+[data-wall-on] .wall-col {
+  animation-play-state: running;
 }
 
 /* Hero intro: the photo fades in first (1.4s,
@@ -157,8 +162,11 @@ html.lenis body {
     opacity: 0.95;
   }
 }
+/* steps(): the light changes about 6 times a second instead of every frame.
+   Each step is under 2% opacity, too small to see, and the screen no longer
+   has to be redrawn 60 times a second while the hero is open. */
 .hero-light {
-  animation: hero-light 7s ease-in-out infinite;
+  animation: hero-light 7s steps(8) infinite;
 }
 
 /* Project cards: image opens from the bottom while zooming out, then the
