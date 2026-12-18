@@ -157,7 +157,7 @@ export const site = {
     title: ["Selected", "Projects"],
     intro: "Platforms I have built and maintained: web systems for the ITS student community and for East Java's school admissions, and an AI project on BPJS claims.",
     filters: ["All", "Web", "AI"],
-    // From the CV. PLACEHOLDER: SENOPATI summary, all images, and href ("#").
+    // From the CV. href "#" means no public page: the card is shown without a link.
     items: [
       {
         name: "KM ITS Platforms",
@@ -175,14 +175,13 @@ export const site = {
         tags: ["Next.js", "React", "TypeScript", "Monorepo"],
         year: "2026",
         image: "/images/projects/projects-spmb-jatim.webp",
-        href: "#",
+        href: "https://spmb.jatimprov.go.id/",
       },
       {
         name: "SENOPATI AI Klaim BPJS",
-        // PLACEHOLDER summary: replace with the real description.
-        summary: "An AI project for BPJS claims. Full write-up coming soon.",
+        summary: "An AI web app that helps hospitals check BPJS claims before submitting them. It reads claim PDFs, checks diagnosis and procedure codes against clinical rules with an LLM, and suggests what to fix. I built most of the web interface and the service that fills in the claim form from the PDF.",
         category: "AI",
-        tags: ["AI"],
+        tags: ["JavaScript", "FastAPI", "OCR", "LLM"],
         year: "2026",
         image: "/images/projects/projects-senopati-ai.webp",
         href: "#",

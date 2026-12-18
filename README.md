@@ -17,8 +17,8 @@ pnpm build && pnpm start
   `PLACEHOLDER` must be replaced before publishing (testimonials, the 4th project, Instagram/X URLs).
 - **Hero photo:** `public/hero.webp` (cut-out, transparent background) plus `public/hero-mask.png`,
   its alpha mask used for the stage lights. Regenerate the mask if you change the photo.
-- **Experience, Projects, Awards:** taken from the CV. Still placeholder: every image, the
-  SENOPATI summary and the project links (`href: "#"`). Images live in
+- **Experience, Projects, Awards:** taken from the CV. A project with `href: "#"` has no
+  public page, so its card is shown without a link. Images live in
   `public/images/{experience,projects,awards}/`; see `public/images/README.md` for names and
   sizes (replace a file under the same name).
 - **Project shots:** `public/work/*.webp` (1920×1080). They were rendered from HTML mocks; replace

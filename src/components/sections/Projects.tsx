@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { hasLink } from "@/data/portfolio";
 import { site } from "@/data/site";
 import { scrollToY } from "@/lib/lenis";
 import { clamp, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
@@ -208,6 +209,7 @@ function TimelineItem({
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const badgeRef = useRef<HTMLSpanElement>(null);
   const [hover, setHover] = useState(false);
+  const linked = hasLink(project.href);
 
   const move = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || !badgeRef.current) return;
@@ -216,24 +218,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     badgeRef.current.style.top = `${e.clientY - r.top}px`;
   };
 
-  return (
-    <article className="group" style={{ "--d": "0.1s" } as CSSProperties}>
-      <a href={project.href} className="block" aria-label={`${project.name}: ${project.summary}`}>
-        <div
-          className="proj-media relative aspect-[16/10] overflow-hidden rounded-[var(--r)] bg-paper [--r:3vw] lg:[--r:1.667vw]"
-          onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-          onPointerLeave={() => setHover(false)}
-          onPointerMove={move}
-        >
-          <div className="proj-zoom absolute inset-0">
-            <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
-              <Image src={project.image} alt="" fill sizes="(min-width: 768px) 42vw, 80vw" className="object-cover" />
-            </div>
+  const body = (
+    <>
+      <div
+        className="proj-media relative aspect-[16/10] overflow-hidden rounded-[var(--r)] bg-paper [--r:3vw] lg:[--r:1.667vw]"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onPointerMove={move}
+      >
+        <div className="proj-zoom absolute inset-0">
+          <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
+            <Image src={project.image} alt="" fill sizes="(min-width: 768px) 42vw, 80vw" className="object-cover" />
           </div>
-          <span className="absolute top-[3vw] left-[3vw] rounded-full bg-black/45 px-[3vw] py-[1vw] text-[3.2vw] text-white backdrop-blur-md md:text-[1.8vw] lg:top-[1.2vw] lg:left-[1.2vw] lg:px-[1vw] lg:py-[0.35vw] lg:text-[0.95vw]">
-            {project.category}
-          </span>
-          {/* Cursor badge (mouse only) */}
+        </div>
+        <span className="absolute top-[3vw] left-[3vw] rounded-full bg-black/45 px-[3vw] py-[1vw] text-[3.2vw] text-white backdrop-blur-md md:text-[1.8vw] lg:top-[1.2vw] lg:left-[1.2vw] lg:px-[1vw] lg:py-[0.35vw] lg:text-[0.95vw]">
+          {project.category}
+        </span>
+        {/* Cursor badge (mouse only), linked projects only */}
+        {linked && (
           <span
             ref={badgeRef}
             aria-hidden
@@ -246,16 +248,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               View <ArrowUpRight className="size-[1.1vw]" />
             </span>
           </span>
-        </div>
+        )}
+      </div>
 
-        <div className="proj-meta">
-          <div className="mt-[4vw] flex items-baseline justify-between gap-4 md:mt-[2vw] lg:mt-[1.5vw]">
-            <h3 className="text-[6vw] leading-[1.3] md:text-[3.6vw] lg:text-[2vw]">
-              <span className="mr-[2vw] align-top text-[3.2vw] text-fg/50 md:text-[1.8vw] lg:mr-[0.8vw] lg:text-[0.95vw]">
-                {pad(index + 1)}
-              </span>
-              {project.name}
-            </h3>
+      <div className="proj-meta">
+        <div className="mt-[4vw] flex items-baseline justify-between gap-4 md:mt-[2vw] lg:mt-[1.5vw]">
+          <h3 className="text-[6vw] leading-[1.3] md:text-[3.6vw] lg:text-[2vw]">
+            <span className="mr-[2vw] align-top text-[3.2vw] text-fg/50 md:text-[1.8vw] lg:mr-[0.8vw] lg:text-[0.95vw]">
+              {pad(index + 1)}
+            </span>
+            {project.name}
+          </h3>
+          {linked && (
             <span className="relative grid size-[9vw] shrink-0 place-items-center overflow-hidden rounded-full border border-fg/25 transition-colors duration-300 group-hover:border-transparent group-hover:bg-fg group-hover:text-paper md:size-[5vw] lg:size-[2.6vw]">
               <ArrowUpRight
                 aria-hidden
@@ -266,18 +270,36 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 className="absolute size-[45%] -translate-x-[150%] translate-y-[150%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0"
               />
             </span>
-          </div>
-          <p className="mt-[2vw] text-[3.8vw] leading-[1.5] text-fg/75 md:mt-[1vw] md:text-[2.2vw] lg:mt-[0.6vw] lg:text-[1.1vw]">
-            {project.summary}
-          </p>
-          <p className="mt-[2vw] text-[3.4vw] text-fg/60 md:mt-[1vw] md:text-[2vw] lg:mt-[0.8vw] lg:text-[1vw]">
-            {project.tags.join("  •  ")}
-          </p>
-          <div className="relative mt-[4vw] h-px w-full bg-fg/15 md:mt-[2vw] lg:mt-[1.5vw]">
-            <span className="bg-brand absolute inset-0 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-          </div>
+          )}
         </div>
-      </a>
+        <p className="mt-[2vw] text-[3.8vw] leading-[1.5] text-fg/75 md:mt-[1vw] md:text-[2.2vw] lg:mt-[0.6vw] lg:text-[1.1vw]">
+          {project.summary}
+        </p>
+        <p className="mt-[2vw] text-[3.4vw] text-fg/60 md:mt-[1vw] md:text-[2vw] lg:mt-[0.8vw] lg:text-[1vw]">
+          {project.tags.join("  •  ")}
+        </p>
+        <div className="relative mt-[4vw] h-px w-full bg-fg/15 md:mt-[2vw] lg:mt-[1.5vw]">
+          <span className="bg-brand absolute inset-0 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+        </div>
+      </div>
+    </>
+  );
+
+  return (
+    <article className="group" style={{ "--d": "0.1s" } as CSSProperties}>
+      {linked ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block"
+          aria-label={`${project.name}: ${project.summary} (opens in a new tab)`}
+        >
+          {body}
+        </a>
+      ) : (
+        body
+      )}
     </article>
   );
 }
