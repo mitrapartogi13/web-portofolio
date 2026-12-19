@@ -85,7 +85,8 @@ export const personalInfo = {
   ],
   email: "mitrapartogi@gmail.com",
   location: "Surabaya, Indonesia",
-  resumeUrl: "#",
+  // TODO(Mitra): add the PDF at public/cv-mitra-partogi.pdf before merging.
+  resumeUrl: "/cv-mitra-partogi.pdf",
   socials: {
     github: "https://github.com/mitrapartogi13",
     linkedin: "https://www.linkedin.com/in/mitra-partogi",
