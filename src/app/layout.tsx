@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
-import { personalInfo } from "@/data/portfolio";
+import { academicTimeline, personalInfo } from "@/data/portfolio";
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
@@ -32,6 +32,24 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
+// Structured data (schema.org Person) so search engines know who the site is about.
+const school = {
+  "@type": "CollegeOrUniversity",
+  name: academicTimeline[0].institution.replace(/\s*\(ITS\)$/, ""),
+  alternateName: "ITS",
+};
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: personalInfo.name,
+  url: `${SITE_URL}/`,
+  jobTitle: "Software Engineer",
+  email: `mailto:${personalInfo.email}`,
+  affiliation: school,
+  alumniOf: school,
+  sameAs: Object.values(personalInfo.socials),
+};
+
 export const viewport: Viewport = { themeColor: "#f1f3f6" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -48,6 +66,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          // "<" is escaped so the JSON can never close the script tag early.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>
