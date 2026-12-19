@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import { site } from "@/data/site";
 import CtaButton from "../CtaButton";
 import Logo from "../Logo";
@@ -63,7 +64,7 @@ export default function Footer() {
                 {site.footer.title[0]} <br className="hidden lg:block" />
                 {site.footer.title[1]}
               </p>
-              <CtaButton label={site.cta} href={`mailto:${site.email}`} />
+              <CtaButton label={site.footer.cta} href={`mailto:${site.email}`} />
             </div>
           </div>
 
@@ -75,21 +76,32 @@ export default function Footer() {
                 {site.email}
               </a>
             </div>
-            <ul className="flex gap-4">
-              {site.footer.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="grid size-[42px] place-items-center rounded-full border border-fg/40 transition-colors hover:bg-fg hover:text-paper"
-                  >
-                    <SocialIcon name={s.icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col items-center gap-4 md:flex-row">
+              <a
+                href={site.cv.href}
+                download
+                className="inline-flex h-[42px] items-center gap-2 rounded-full border border-fg/40 px-5 text-[15px] transition-colors duration-200 hover:bg-fg hover:text-paper"
+              >
+                <Download aria-hidden size={16} strokeWidth={1.75} />
+                {site.cv.label}
+                {site.cv.href.endsWith(".pdf") && <span className="opacity-60">(PDF)</span>}
+              </a>
+              <ul className="flex gap-4">
+                {site.footer.socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${s.label} (opens in a new tab)`}
+                      className="grid size-[42px] place-items-center rounded-full border border-fg/40 transition-colors duration-200 hover:bg-fg hover:text-paper"
+                    >
+                      <SocialIcon name={s.icon} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Reveal>
 

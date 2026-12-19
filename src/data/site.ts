@@ -288,6 +288,8 @@ export const site = {
 
   footer: {
     title: ["Ready to Solve Your", "Next Hard Problem?"],
+    // The footer pill opens a new email, so it says so (the header's "Get in Touch" scrolls here).
+    cta: "Email Me",
     socials: [
       { label: "GitHub", href: personalInfo.socials.github, icon: "github" },
       { label: "LinkedIn", href: personalInfo.socials.linkedin, icon: "linkedin" },
