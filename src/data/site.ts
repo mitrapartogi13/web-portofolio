@@ -48,34 +48,74 @@ export const site = {
   experience: {
     title: ["Experience"],
     // From the CV (work + organisations), grouped by start year, newest first.
+    // period: month range, shown when known. summary: one sentence of impact, only from facts
+    // already stated in this file or in portfolio.ts.
     // accent: each year's own colour (glow, rail, dots, year numerals).
     years: [
       {
         year: "2026",
         accent: "#5b5bd6",
         items: [
-          { name: "Frontend Developer", tags: ["BEM ITS", "Next.js", "TypeScript"], image: "/images/experience/2026-exp-km-its.webp" },
-          { name: "Laboratory Administrator", tags: ["Algorithms & Programming Lab, ITS"], image: "/images/experience/2026-exp-lab-admin.webp" },
-          { name: "Junior Frontend Developer", tags: ["Dinas Pendidikan Jatim", "Next.js", "React"], image: "/images/experience/2026-exp-spmb-jatim.webp" },
-          { name: "Expert Staff, Schematics NPC", tags: ["Schematics ITS 2026", "Problem Setting"], image: "/images/experience/2026-schematics-expert.webp" },
-          { name: "TA, Data Structures", tags: ["ITS", "C / C++"], image: "/images/experience/2026-ta-data-structures.webp" },
-          { name: "TA, Operating Systems", tags: ["ITS", "Linux", "FUSE"], image: "/images/experience/2026-ta-operating-systems.webp" },
-          { name: "TA, Programming Fundamentals", tags: ["ITS", "C"], image: "/images/experience/2026-ta-programming-fundamentals.webp" },
+          {
+            name: "Frontend Developer",
+            tags: ["BEM ITS", "Next.js", "TypeScript"],
+            // TODO(Mitra): month range
+            summary: "Front end of the KM ITS Knowledge, News and Timeline platforms for the ITS student community.",
+            image: "/images/experience/2026-exp-km-its.webp",
+          },
+          {
+            name: "Laboratory Administrator",
+            tags: ["Algorithms & Programming Lab, ITS"],
+            // TODO(Mitra): month range
+            image: "/images/experience/2026-exp-lab-admin.webp",
+          },
+          {
+            name: "Junior Frontend Developer",
+            tags: ["Dinas Pendidikan Jatim", "Next.js", "React"],
+            // TODO(Mitra): month range
+            summary: "Front end of three SPMB Jawa Timur platforms, East Java's school admission system used by hundreds of thousands of students.",
+            image: "/images/experience/2026-exp-spmb-jatim.webp",
+          },
+          {
+            name: "Expert Staff, Schematics NPC",
+            tags: ["Schematics ITS 2026", "Problem Setting"],
+            // TODO(Mitra): month range
+            image: "/images/experience/2026-schematics-expert.webp",
+          },
         ],
       },
       {
         year: "2025",
         accent: "#e0602b",
         items: [
-          { name: "TA, Programming Fundamentals", tags: ["ITS", "C"], image: "/images/experience/2025-ta-programming-fundamentals.webp" },
-          { name: "NPC Staff", tags: ["Schematics ITS 2025", "Problem Setting"], image: "/images/experience/2025-schematics-npc.webp" },
+          {
+            // One ongoing role (teachingExperiences in portfolio.ts): three courses.
+            name: "Teaching Assistant",
+            tags: ["Informatics, ITS", "C / C++", "Linux"],
+            period: "Sep 2025 – now",
+            summary: "Programming Fundamentals since Sep 2025; Data Structures and Operating Systems since Feb 2026.",
+            image: "/images/experience/2026-ta-data-structures.webp",
+          },
+          {
+            name: "NPC Staff",
+            tags: ["Schematics ITS 2025", "Problem Setting"],
+            // TODO(Mitra): month range
+            summary: "Wrote problems, golden solutions and validated test cases for a national competitive programming contest.",
+            image: "/images/experience/2025-schematics-npc.webp",
+          },
         ],
       },
       {
         year: "2024",
         accent: "#0e8f8a",
         items: [
-          { name: "Programming Intern", tags: ["Barunastra ITS", "ROS 2", "OpenCV"], image: "/images/experience/2024-barunastra.webp" },
+          {
+            name: "Programming Intern",
+            tags: ["Barunastra ITS", "ROS 2", "OpenCV"],
+            // TODO(Mitra): month range
+            summary: "Vision and navigation control software for Barunastra ITS's autonomous roboboat, in C++ and Python.",
+            image: "/images/experience/2024-barunastra.webp",
+          },
         ],
       },
     ],
