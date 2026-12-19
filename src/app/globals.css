@@ -374,10 +374,11 @@ html.has-cursor .custom-cursor {
   opacity: 1;
 }
 
-/* Letter-by-letter reveal used by every heading. */
+/* Heading reveal (SplitText): each word, or letter, rises out of its mask.
+   The mask has 0.12em of bottom padding for descenders, hence the extra. */
 .split-letter {
   display: inline-block;
-  transform: translateY(105%);
+  transform: translateY(calc(100% + 0.12em));
   transition: transform var(--dur-reveal) var(--ease-emphasized-decel);
   transition-delay: var(--d, 0s);
 }
