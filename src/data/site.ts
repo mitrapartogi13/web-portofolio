@@ -50,11 +50,9 @@ export const site = {
     // From the CV (work + organisations), grouped by start year, newest first.
     // period: month range, shown when known. summary: one sentence of impact, only from facts
     // already stated in this file or in portfolio.ts.
-    // accent: each year's own colour (glow, rail, dots, year numerals).
     years: [
       {
         year: "2026",
-        accent: "#5b5bd6",
         items: [
           {
             name: "Frontend Developer",
@@ -86,7 +84,6 @@ export const site = {
       },
       {
         year: "2025",
-        accent: "#e0602b",
         items: [
           {
             // One ongoing role (teachingExperiences in portfolio.ts): three courses.
@@ -107,7 +104,6 @@ export const site = {
       },
       {
         year: "2024",
-        accent: "#0e8f8a",
         items: [
           {
             name: "Programming Intern",
