@@ -1,6 +1,7 @@
 "use client";
 
 import type Lenis from "lenis";
+import { prefersReducedMotion } from "@/lib/scroll";
 
 /** Shares the single Lenis instance with sections that need it (snap points). */
 let instance: Lenis | null = null;
@@ -19,8 +20,12 @@ export function onLenis(cb: (lenis: Lenis) => void) {
   };
 }
 
-/** Smooth-scroll to a document Y, through Lenis when it is running. */
+/**
+ * Smooth-scroll to a document Y, through Lenis when it is running. With
+ * reduced motion (no Lenis) it jumps: an explicit "smooth" would override the
+ * global `scroll-behavior: auto`.
+ */
 export function scrollToY(y: number) {
   if (instance) instance.scrollTo(y, { duration: 1.2 });
-  else window.scrollTo({ top: y, behavior: "smooth" });
+  else window.scrollTo({ top: y, behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }
