@@ -83,7 +83,7 @@ export const site = {
 
   why: {
     title: ["Why Work With Me?"],
-    subtitle: "Algorithms first, everything else on top",
+    subtitle: "Strong algorithms, shipped to real users",
     cards: [
       {
         icon: "trophy",
