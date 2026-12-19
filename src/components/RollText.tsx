@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
  * Letter roll used with the entry fill: on hover / focus-visible of the
  * nearest `group`, each letter rolls up and a copy in `toClass` colour
  * rolls in from below, staggered by 15ms. Letters are grouped by word, so
- * a long title only wraps between words.
+ * a long title only wraps between words. The animated letters are hidden
+ * from screen readers, which read the plain text once (an aria-label on a
+ * plain span is not reliably announced).
  */
 export default function RollText({
   text,
@@ -21,7 +23,8 @@ export default function RollText({
   const roll = "block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
   let i = 0;
   return (
-    <span className={cn("relative", className)} aria-label={text}>
+    <span className={cn("relative", className)}>
+      <span className="sr-only">{text}</span>
       {text.split(" ").map((word, w, words) => (
         <Fragment key={w}>
           <span aria-hidden className="inline-block whitespace-nowrap">
