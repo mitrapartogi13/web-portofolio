@@ -16,7 +16,7 @@ export default function WhyWorkWithMe() {
   return (
     <section
       id="why"
-      className="relative bg-base px-[5vw] pt-[65vw] pb-[10vw] lg:px-[4vw] lg:pt-[25vw] lg:pb-[10vw]"
+      className="relative bg-base px-[5vw] pt-[24vw] pb-[10vw] md:pt-[13vw] lg:px-[4vw] lg:pt-[11vw] lg:pb-[10vw]"
     >
       <div className="mb-[8vw] md:mb-[5vw] lg:mb-[4vw]">
         <SplitText lines={title} className="text-[9vw] leading-[1.3] md:text-[7vw] lg:text-[5.5vw]" />
