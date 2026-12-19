@@ -30,13 +30,11 @@ export const site = {
   work: {
     images: [
       "/work/projects-km-its.webp",
-      "/work/award-apec.webp",
       "/work/projects-spmb-jatim.webp",
       "/work/award-brainchallenges5.webp",
       "/work/projects-senopati-ai.webp",
       "/work/award-oracle.webp",
       "/work/2026-schematics-expert.webp",
-      "/work/award-apec2.webp",
       "/work/award-senopati-showcase.webp",
     ],
   },
