@@ -64,7 +64,6 @@ export const site = {
         accent: "#e0602b",
         items: [
           { name: "TA, Programming Fundamentals", tags: ["ITS", "C"], image: "/images/experience/2025-ta-programming-fundamentals.webp" },
-          { name: "Staff Mentor", tags: ["INCLENATION 2025", "FTEIC ITS"], image: "/images/experience/2025-inclenation.webp" },
           { name: "NPC Staff", tags: ["Schematics ITS 2025", "Problem Setting"], image: "/images/experience/2025-schematics-npc.webp" },
         ],
       },
@@ -73,14 +72,6 @@ export const site = {
         accent: "#0e8f8a",
         items: [
           { name: "Programming Intern", tags: ["Barunastra ITS", "ROS 2", "OpenCV"], image: "/images/experience/2024-barunastra.webp" },
-          { name: "NLC Staff Intern", tags: ["Schematics ITS 2024"], image: "/images/experience/2024-schematics-nlc.webp" },
-        ],
-      },
-      {
-        year: "2022",
-        accent: "#c0367a",
-        items: [
-          { name: "Energy Saving Ambassador", tags: ["DHELIBELS", "SMAN 15 Surabaya"], image: "/images/experience/2022-dhelibels.webp" },
         ],
       },
     ],
