@@ -153,14 +153,14 @@ export const site = {
 
   stack: {
     title: ["Tech Stack", "I've Worked With"],
-    text: "Three keyboards, one for each side of my work: the web platforms I ship, the AI and data work behind SENOPATI and my vision projects, and the algorithms and systems I compete in and teach.",
+    text: "Three keyboards, one for each side of my work: the web, mobile and backend apps I ship, the AI and data work behind SENOPATI and my vision projects, and the algorithms and systems I compete in and teach.",
     // One 3D keyboard per board: 5 keys per row, up to 3 rows (Q–T, A–G, Z–B on a real keyboard).
     // icon: a key of TechIcon. Without a logo, `legend` is printed on the key instead.
     // color: keycap colour (the print turns dark on light keys). note: shown while the key is down.
     boards: [
       {
-        title: "Web Development",
-        tab: "Web",
+        title: "Web, Mobile & Backend",
+        tab: "Web & Backend",
         keys: [
           { name: "Next.js", icon: "nextjs", color: "#333537", note: "Main framework for KM ITS, SPMB Jatim and this site" },
           { name: "React", icon: "react", color: "#00b8d9", note: "The UI layer of the platforms I work on" },
@@ -169,13 +169,13 @@ export const site = {
           { name: "Tailwind CSS", icon: "tailwind", color: "#06a5c4", note: "Styling for KM ITS, SPMB Jatim and this site" },
           { name: "HTML", icon: "html", color: "#e34f26", note: "Semantic, accessible markup" },
           { name: "CSS", icon: "css", color: "#663399", note: "Responsive layouts and animation" },
-          { name: "Node.js", icon: "nodejs", color: "#4c9a3c", note: "Tooling and server routes" },
           { name: "React Query", icon: "reactquery", color: "#ff4154", note: "Server data in the SPMB Jatim apps" },
-          { name: "Flutter", icon: "flutter", color: "#0b63a8", note: "WANIGO, a waste management mobile app" },
           { name: "Turborepo", icon: "turborepo", color: "#ff1e56", note: "The SPMB Jatim monorepo" },
           { name: "pnpm", icon: "pnpm", color: "#f69220", note: "Workspaces for multi-app repositories" },
+          { name: "Node.js", icon: "nodejs", color: "#4c9a3c", note: "Tooling and server routes" },
           { name: "FastAPI", icon: "fastapi", color: "#009688", note: "The API behind SENOPATI" },
           { name: "Docker", icon: "docker", color: "#2496ed", note: "Containers for SENOPATI" },
+          { name: "Flutter", icon: "flutter", color: "#0b63a8", note: "WANIGO, a waste management mobile app" },
           { name: "GitHub", icon: "github", color: "#24292f", note: "Branches, reviews and team work" },
         ],
       },
