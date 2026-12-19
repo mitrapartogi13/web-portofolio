@@ -1,7 +1,10 @@
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Two-tone wordmark: first name in ink, last name dimmed. */
+/**
+ * Two-tone wordmark: first name in ink, last name in a lighter grey that
+ * still reads at 5.5:1 on base (#f1f3f6) and 5.8:1 on paper (#ffffff).
+ */
 export default function Logo({ size = "header" }: { size?: "header" | "footer" }) {
   return (
     <span
@@ -13,7 +16,9 @@ export default function Logo({ size = "header" }: { size?: "header" | "footer" }
       )}
     >
       {site.name.first}
-      <span className="text-fg/45">{site.name.last}</span>
+      {/* A space for screen readers and copy-paste; the wordmark itself stays joined. */}
+      <span className="sr-only"> </span>
+      <span className="text-fg/65">{site.name.last}</span>
     </span>
   );
 }
