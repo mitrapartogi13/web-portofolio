@@ -39,11 +39,13 @@ pnpm build && pnpm start
   the portrait fades in first, then the title letters, side lines and header follow.
 - Selected Projects is a scroll-driven timeline: the line's head sits at 62% of the viewport and
   toggles `.in` on each item as it passes the node; nodes are buttons that jump to their project.
-- Experience is a looping film reel of years, newest first (`site.experience.years`). Vertical
-  scroll plays the items of the year on screen (list rail + stacked cards), then moves on. Years
-  change by swipe / drag, horizontal trackpad scroll, arrow keys or a click on a side frame; the
-  reel follows a spring. Each year's `accent` colours its glow, rail, dots and watermark; the
-  centre frame tilts towards the cursor. `InViewObserver` also picks up headings mounted later.
+- Experience is a plain list in normal page flow (no pinning, no scroll handlers), grouped by
+  start year, newest first (`site.experience.years`). Each role has a name, the organisation and
+  tags, an optional `period` and one-line `summary`, and a small thumbnail. From tablet up the year
+  sits in a left column and sticks below the header while its roles pass; on phones it sits above
+  its group. One accent colour (#5b5bd6) for years, dots and the timeline line, which fills with
+  scroll through CSS `animation-timeline: view()` where supported (drawn full otherwise and for
+  reduced motion).
 - Tech Stack is three 3D keyboards, one screen each (`src/components/keyboard/engine.ts`, plain
   three.js). three.js loads once the page is idle (or when the section is near), frames are drawn only while something
   moves, and the resolution steps down on slow devices. Without WebGL the same tools show as a list.
