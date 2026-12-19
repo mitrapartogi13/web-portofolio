@@ -39,7 +39,7 @@ export default function Header() {
     >
       {/* Inner wrapper takes the intro drop-in so it never fights the
           hide-on-scroll transform on <header>. */}
-      <div className="intro-header flex w-full items-center justify-between" style={{ "--d": "1.4s" } as CSSProperties}>
+      <div className="intro-header flex w-full items-center justify-between" style={{ "--d": "0.15s" } as CSSProperties}>
         <a href="#hero">
           <Logo />
         </a>

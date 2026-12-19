@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={hostGrotesk.variable} data-intro="wait" suppressHydrationWarning>
       <body>
         <noscript>
-          <style>{`[data-intro] .intro-photo,[data-intro] .intro-header{opacity:1!important;transform:none!important}[data-intro] .intro-line>span,[data-intro] .split-letter{transform:none!important}`}</style>
+          <style>{`[data-intro] .intro-photo{opacity:1!important}[data-intro] .split-letter{transform:none!important}`}</style>
         </noscript>
         <a
           href="#main"

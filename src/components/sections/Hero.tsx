@@ -4,7 +4,6 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { site } from "@/data/site";
 import { clamp, docTop, easeInOutCubic, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
-import SplitText from "../SplitText";
 
 const work = site.work.images; // files in public/work/
 // Column 1 takes items 1, 3, 5…, column 2 takes 2, 4, 6…. Time scales with
@@ -56,46 +55,33 @@ export default function Hero() {
   const textRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
 
-  // Load sequence: once the portrait has loaded it
-  // fades in (1.4s); 1.1s later the title letters start rising one by one,
-  // followed by the side lines and the header (delays in the markup / CSS).
+  // Load sequence. The text is in the HTML and rises in on its own (CSS
+  // `hero-in`, first paint, no script needed). The portrait fades in once
+  // its file has loaded, in parallel, never holding the text back.
   useEffect(() => {
     const root = document.documentElement;
-    const title = textRef.current?.querySelector("h1");
-    const showText = () => {
-      root.dataset.intro = "text";
-      title?.classList.add("split-in");
+    const show = () => {
+      root.dataset.intro = "photo";
     };
     if (prefersReducedMotion()) {
-      showText();
+      show();
       return;
     }
 
-    let started = false;
-    let textTimer = 0;
-    const start = () => {
-      if (started) return;
-      started = true;
-      requestAnimationFrame(() => {
-        root.dataset.intro = "photo";
-        textTimer = window.setTimeout(showText, 1100);
-      });
-    };
-
     const img = imgRef.current?.querySelector("img");
-    if (img?.complete && img.naturalWidth > 0) start();
-    else {
-      img?.addEventListener("load", start, { once: true });
-      img?.addEventListener("error", start, { once: true });
+    if (img?.complete && img.naturalWidth > 0) {
+      show();
+      return;
     }
-    // Never leave the hero blank on a very slow connection.
-    const fallback = window.setTimeout(start, 2500);
+    img?.addEventListener("load", show, { once: true });
+    img?.addEventListener("error", show, { once: true });
+    // Never leave the portrait out on a very slow connection.
+    const fallback = window.setTimeout(show, 2500);
 
     return () => {
-      window.clearTimeout(textTimer);
       window.clearTimeout(fallback);
-      img?.removeEventListener("load", start);
-      img?.removeEventListener("error", start);
+      img?.removeEventListener("load", show);
+      img?.removeEventListener("error", show);
     };
   }, []);
 
@@ -244,25 +230,29 @@ export default function Hero() {
           ref={textRef}
           className="relative z-10 flex w-full flex-col text-fg will-change-transform lg:flex-row lg:justify-between lg:text-white lg:mix-blend-difference"
         >
-          <h1 aria-label={`${site.hero.greeting} ${site.name.first} ${site.name.last}`} className="hero-title">
-            <span aria-hidden className="intro-line text-[5.5vw] leading-[1.3] text-fg/65 md:text-[3.4vw] lg:text-[2vw] lg:text-white/75">
-              <span style={{ "--d": "0s" } as CSSProperties}>{site.hero.greeting}</span>
+          {/* Real text from the first paint: each line rises 20px and fades in. */}
+          <h1 className="hero-title">
+            <span
+              className="hero-in block text-[5.5vw] leading-[1.3] text-fg/65 md:text-[3.4vw] lg:text-[2vw] lg:text-white/75"
+              style={{ "--d": "0s" } as CSSProperties}
+            >
+              {site.hero.greeting}
+            </span>{" "}
+            <span className="mt-[2vw] block text-[20vw] leading-[0.95] tracking-[-0.02em] uppercase md:mt-[1.2vw] md:text-[19vw] lg:mt-[0.8vw] lg:text-[10vw]">
+              <span className="hero-in block" style={{ "--d": "0.06s" } as CSSProperties}>
+                {site.name.first}
+              </span>{" "}
+              <span className="hero-in block" style={{ "--d": "0.12s" } as CSSProperties}>
+                {site.name.last}
+              </span>
             </span>
-            <SplitText
-              as="span"
-              trigger="manual"
-              delay={0.15}
-              stagger={0.05}
-              lines={[site.name.first, site.name.last]}
-              className="mt-[2vw] block text-[20vw] leading-[0.95] tracking-[-0.02em] uppercase md:mt-[1.2vw] md:text-[19vw] lg:mt-[0.8vw] lg:text-[10vw]"
-            />
           </h1>
           <div className="mt-[6vw] flex flex-col gap-[7vw] text-[4.5vw] leading-[1.15] md:mt-[4vw] md:gap-[10.4vw] md:py-[2vw] md:text-[3.5vw] lg:mt-0 lg:flex-col lg:justify-between lg:gap-0 lg:text-right lg:text-[1.25vw]">
             {site.hero.side.map((lines, b) => (
               <p key={b}>
                 {lines.map((line, l) => (
-                  <span key={l} className="intro-line">
-                    <span style={{ "--d": `${1.05 + b * 0.12 + l * 0.08}s` } as CSSProperties}>{line}</span>
+                  <span key={l} className="hero-in block" style={{ "--d": `${0.18 + b * 0.06 + l * 0.03}s` } as CSSProperties}>
+                    {line}{" "}
                   </span>
                 ))}
               </p>
