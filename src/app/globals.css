@@ -375,6 +375,24 @@ html.has-cursor .custom-cursor {
   background: var(--xp-accent);
   box-shadow: 0 0 0 4px var(--color-base);
 }
+/* The line fills as each group passes a band at 55–60% of the viewport.
+   CSS only; elsewhere, and for reduced motion, it is simply drawn full. */
+@keyframes xp-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-fill {
+      animation: xp-fill linear both;
+      animation-timeline: view(block 55% 40%);
+    }
+  }
+}
 .tl-dot {
   transform: scale(0);
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
