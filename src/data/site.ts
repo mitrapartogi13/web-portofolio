@@ -217,7 +217,7 @@ export const site = {
   },
 
   trusted: {
-    title: ["Trusted by Teams", "and Institutions, Built", "Through Real Work."],
+    title: ["Organizations", "I've Worked With"],
     // Transparent logos in public/images/logos/. Any number works; they fly past in two waves.
     logos: [
       { name: "ITS", image: "/images/logos/its.webp" },
