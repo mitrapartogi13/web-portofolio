@@ -129,6 +129,27 @@ html.lenis body {
   }
 }
 
+/* Header menu (Nav.tsx): a hairline under the link of the section in view. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after {
+    transition: none;
+  }
+}
+
 /* Hero intro: the photo fades in first (1.4s,
    CSS "ease" fits the sampled curve), then the headline letters rise one
    by one, then the side lines, then the header drops in. Hero.tsx moves

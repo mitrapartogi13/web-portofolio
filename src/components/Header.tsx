@@ -5,6 +5,7 @@ import { subscribeScroll } from "@/lib/scroll";
 import { site } from "@/data/site";
 import CtaButton from "./CtaButton";
 import Logo from "./Logo";
+import Nav from "./Nav";
 
 /**
  * Fixed header that slides away on scroll down and returns on scroll up.
@@ -42,7 +43,11 @@ export default function Header() {
         <a href="#hero">
           <Logo />
         </a>
-        <CtaButton label={site.cta} />
+        <div className="flex items-center gap-[4vw] lg:gap-[3vw]">
+          {/* Phones keep just the logo and the CTA. */}
+          <Nav className="hidden md:block" />
+          <CtaButton label={site.cta} className="md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw]" />
+        </div>
       </div>
     </header>
   );
