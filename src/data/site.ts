@@ -88,7 +88,8 @@ export const site = {
       {
         icon: "trophy",
         title: "Proven Problem Solving",
-        text: "First place at PINGFEST 2025 competitive programming and the International Brain Challenge 2024.",
+        // TODO(Mitra): Awards lists PINGFEST first place for both 2025 and 2026. Confirm both, then name the years here.
+        text: "First place in competitive programming at PINGFEST UNS, and at the International Brain Challenge 2024.",
       },
       {
         icon: "graduation",
