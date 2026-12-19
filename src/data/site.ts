@@ -222,9 +222,7 @@ export const site = {
     logos: [
       { name: "ITS", image: "/images/logos/its.webp" },
       { name: "Schematics ITS", image: "/images/logos/schematics.webp" },
-      { name: "Kementerian ESDM", image: "/images/logos/kesdm.webp" },
       { name: "Lab Algoritma dan Pemrograman ITS", image: "/images/logos/lab-alpro.webp" },
-      { name: "Indonesian Institute for Energy Economics (IIEE)", image: "/images/logos/iiee.webp" },
       { name: "BEM ITS", image: "/images/logos/bem-its.webp" },
       { name: "WANIGO", image: "/images/logos/wanigo.webp" },
     ],
