@@ -3,7 +3,7 @@
  * portfolio.ts where a real equivalent exists. Anything marked DUMMY / PLACEHOLDER must be replaced
  * before the site is published.
  */
-import { personalInfo, projects } from "./portfolio";
+import { personalInfo } from "./portfolio";
 
 export const site = {
   name: { first: "MITRA", last: "PARTOGI" },
