@@ -6,7 +6,15 @@ import { site } from "@/data/site";
 import CtaButton from "./CtaButton";
 import Logo from "./Logo";
 
-/** Fixed header that slides away on scroll down and returns on scroll up. */
+/**
+ * Fixed header that slides away on scroll down and returns on scroll up.
+ * At the very top it sits clear over the hero; anywhere else it gets a
+ * frosted paper background (`data-solid`) so it never collides with the
+ * photo wall, project shots or sticky controls below it. z-[99] keeps it
+ * above every section layer (hero card z-2, Experience z-3, Trusted z-20,
+ * sticky Tech Stack controls); only the skip link (z-100) and the custom
+ * cursor sit higher.
+ */
 export default function Header() {
   const ref = useRef<HTMLElement>(null);
 
@@ -17,6 +25,7 @@ export default function Header() {
       if (!el) return;
       const hide = y > prev && y > 80 && !el.contains(document.activeElement);
       el.style.transform = hide ? "translateY(-100%)" : "translateY(0)";
+      el.toggleAttribute("data-solid", y > 16);
       prev = y;
     });
   }, []);
@@ -25,7 +34,7 @@ export default function Header() {
     <header
       ref={ref}
       id="header"
-      className="fixed inset-x-0 top-0 z-[99] flex items-center justify-between px-[5vw] py-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-[5vw] md:py-[3vw] lg:px-[4vw] lg:py-[1.5vw]"
+      className="site-header fixed inset-x-0 top-0 z-[99] flex items-center justify-between border-b border-transparent px-[5vw] py-4 md:px-[5vw] md:py-[3vw] lg:px-[4vw] lg:py-[1.5vw]"
     >
       {/* Inner wrapper takes the intro drop-in so it never fights the
           hide-on-scroll transform on <header>. */}

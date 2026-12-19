@@ -107,6 +107,28 @@ html.lenis body {
   animation-play-state: running;
 }
 
+/* Site header (Header.tsx). Clear over the top of the hero; a frosted
+   paper bar everywhere else. The script toggles [data-solid]. */
+.site-header {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+.site-header[data-solid] {
+  background-color: rgb(255 255 255 / 0.8);
+  border-bottom-color: rgb(15 20 25 / 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition:
+      background-color 0.15s linear,
+      border-color 0.15s linear;
+  }
+}
+
 /* Hero intro: the photo fades in first (1.4s,
    CSS "ease" fits the sampled curve), then the headline letters rise one
    by one, then the side lines, then the header drops in. Hero.tsx moves
