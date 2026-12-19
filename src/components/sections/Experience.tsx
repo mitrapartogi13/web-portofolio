@@ -91,12 +91,12 @@ function RoleRow({ role, delay }: { role: Role; delay: number }) {
         </p>
       </div>
 
-      <div className="relative row-span-1 aspect-[4/3] w-[22vw] overflow-hidden rounded-[2vw] bg-cream md:row-span-2 md:w-[18vw] md:rounded-[1.4vw] lg:w-[11vw] lg:rounded-[0.8vw]">
+      <div className="relative aspect-[16/10] w-[22vw] overflow-hidden rounded-[2vw] bg-cream md:row-span-2 md:w-[18vw] md:rounded-[1.4vw] lg:w-[10vw] lg:rounded-[0.8vw]">
         <Image
           src={role.image}
           alt={`${role.name}, ${org}`}
           fill
-          sizes="(min-width: 1025px) 11vw, (min-width: 768px) 18vw, 22vw"
+          sizes="(min-width: 1025px) 10vw, (min-width: 768px) 18vw, 22vw"
           className="object-cover"
         />
       </div>
