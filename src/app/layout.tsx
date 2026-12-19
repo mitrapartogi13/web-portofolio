@@ -10,13 +10,26 @@ const hostGrotesk = Host_Grotesk({
   display: "swap",
 });
 
+const SITE_URL = "https://mpartogi.me";
+const title = `${personalInfo.name} — ${personalInfo.role}`;
+// Mirrors site.hero.intro and site.hero.status; kept under ~160 characters for search snippets.
 const description =
-  "Portfolio of Mitra Partogi — Informatics Engineering student at ITS. Competitive programming, systems, robotics and data.";
+  "Informatics Engineering student at ITS building web platforms for hundreds of thousands of students and AI tools. Open to software engineering, AI and data roles.";
 
 export const metadata: Metadata = {
-  title: `${personalInfo.name} `,
+  metadataBase: new URL(SITE_URL),
+  title,
   description,
-  openGraph: { title: `${personalInfo.name} — Informatics Engineer`, description, type: "website" },
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: personalInfo.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = { themeColor: "#f1f3f6" };
