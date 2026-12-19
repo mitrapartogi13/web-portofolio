@@ -14,6 +14,11 @@ export const site = {
   hero: {
     // Small line above the name; the name itself comes from `name` above.
     greeting: "Hi there! I'm",
+    // One line under the name: who I am and what I build. Facts from the projects below.
+    intro:
+      "Informatics Engineering student at ITS. I build web platforms used by hundreds of thousands of students, AI tools for hospital claims, and I win competitive programming contests.",
+    // Availability, shown next to the CV button.
+    status: "Open to software engineering roles, plus AI and data work.",
     // Side roles next to the title: one block per role, one string per line.
     side: [
       ["Software", "Engineer"],
