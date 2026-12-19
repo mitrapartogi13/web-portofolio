@@ -49,6 +49,10 @@ export default function Header() {
           <CtaButton label={site.cta} className="md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw]" />
         </div>
       </div>
+      {/* Reading progress, driven by CSS alone (animation-timeline: scroll()).
+          It hangs just below the header, so it stays at the top of the
+          screen when the header slides away. */}
+      <div aria-hidden className="header-progress pointer-events-none absolute inset-x-0 top-full h-[2px]" />
     </header>
   );
 }

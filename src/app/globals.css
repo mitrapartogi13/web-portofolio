@@ -150,6 +150,29 @@ html.lenis body {
   }
 }
 
+/* Header reading progress. Only where scroll-driven animations exist,
+   and not for reduced motion (it would move with every scroll). */
+.header-progress {
+  display: none;
+  background: var(--color-accent, var(--color-fg));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+@keyframes header-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .header-progress {
+      display: block;
+      animation: header-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 /* Hero intro: the photo fades in first (1.4s,
    CSS "ease" fits the sampled curve), then the headline letters rise one
    by one, then the side lines, then the header drops in. Hero.tsx moves
