@@ -88,6 +88,24 @@ html.lenis body {
 
 /* ---------- Motion ---------- */
 
+/* Hero pin (Hero.tsx). Phones and reduced motion: one plain screen, no
+   wall. Tablet and desktop: 250vh, so the card stays pinned for 1.5
+   screens while it shrinks and uncovers the wall. */
+.hero-pin {
+  height: 100vh;
+}
+.hero-wall {
+  display: none;
+}
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .hero-pin {
+    height: 250vh;
+  }
+  .hero-wall {
+    display: block;
+  }
+}
+
 /* Work wall behind the hero: two columns drifting up forever. Each column
    holds its images 3 times; images load eagerly so no tile is blank. */
 @keyframes wall-up {

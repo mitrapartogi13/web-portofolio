@@ -50,8 +50,11 @@ const SILHOUETTE: CSSProperties = {
 };
 
 /**
- * 300vh section. The backdrop card is sticky and shrinks from scale 1 to 0.5
- * over the first 2 viewport heights (easeInOutCubic), uncovering a wall of project shots drifting upwards.
+ * 250vh section (tablet and desktop). The backdrop card is sticky and
+ * shrinks from scale 1 to 0.6 over the first 1.5 viewport heights
+ * (easeInOutCubic), uncovering a wall of project shots drifting upwards.
+ * Phones and reduced motion get a plain one-screen hero: no pin, no wall
+ * (heights in globals.css, `.hero-pin` / `.hero-wall`).
  */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -94,16 +97,22 @@ export default function Hero() {
     if (prefersReducedMotion()) return;
     let top = 0;
     let measuredAt = -1;
+    const pinned = window.matchMedia("(min-width: 48rem)");
     return subscribeScroll((y) => {
       const section = sectionRef.current;
       const card = cardRef.current;
       if (!section || !card) return;
+      if (!pinned.matches) {
+        card.style.transform = "";
+        section.removeAttribute("data-wall-on");
+        return;
+      }
       if (measuredAt !== window.innerWidth) {
         top = docTop(section);
         measuredAt = window.innerWidth;
       }
-      const p = clamp((y - top) / (2 * window.innerHeight));
-      card.style.transform = `scale(${1 - 0.5 * easeInOutCubic(p)})`;
+      const p = clamp((y - top) / (1.5 * window.innerHeight));
+      card.style.transform = `scale(${1 - 0.4 * easeInOutCubic(p)})`;
       // The wall drifts only once the card has started to uncover it. While
       // hidden it would still make the browser redraw the screen every frame.
       section.toggleAttribute("data-wall-on", p > 0.001 && y < top + section.offsetHeight);
@@ -161,9 +170,9 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="hero" className="relative h-[300vh]">
+    <section ref={sectionRef} id="hero" className="hero-pin relative">
       {/* Work wall, revealed as the card shrinks */}
-      <div aria-hidden className="absolute inset-0 bg-wall">
+      <div aria-hidden className="hero-wall absolute inset-0 bg-wall">
         <div className="sticky top-0 flex h-screen gap-[2.5vw] overflow-hidden px-[5vw] lg:px-[4vw]">
           {columns.map((col, c) => (
             <div
