@@ -422,6 +422,36 @@ html.has-cursor .custom-cursor {
   transform: scaleX(1);
 }
 
+/* Reduced motion: reveals keep only a short fade (150ms), with no movement
+   and no stagger. */
+@media (prefers-reduced-motion: reduce) {
+  .split-letter,
+  .rise,
+  .line-up > span,
+  .draw {
+    opacity: 0;
+    transform: none !important;
+    transition: opacity 150ms var(--ease-standard) !important;
+  }
+  .split-in .split-letter,
+  .rise.in,
+  .line-up.in > span,
+  .draw.in {
+    opacity: 1;
+  }
+}
+
+/* Without JavaScript nothing adds the reveal classes: show everything. */
+@media (scripting: none) {
+  .split-letter,
+  .rise,
+  .line-up > span,
+  .draw {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .custom-cursor-inner,
   .custom-cursor-shape {
@@ -446,11 +476,7 @@ html.has-cursor .custom-cursor {
   .tl-dot,
   .proj-media,
   .proj-zoom,
-  .proj-meta,
-  .split-letter,
-  .rise,
-  .line-up > span,
-  .draw {
+  .proj-meta {
     transform: none !important;
     opacity: 1 !important;
     clip-path: none !important;
