@@ -427,7 +427,7 @@ export async function createKeyboards(
     latest = null;
     const from = active;
     active = next;
-    const start = clock + (opts.reduce ? 0 : 0.32);
+    const start = clock + (opts.reduce ? 0 : 0.16);
     boards[next]?.keys.forEach((k, i) => {
       const diagonal = (i % COLUMNS) + Math.floor(i / COLUMNS);
       k.dropAt = start + (opts.reduce ? 0 : diagonal * 0.05 + (i % 3) * 0.025);
@@ -451,7 +451,8 @@ export async function createKeyboards(
     const n = Math.ceil(dt / (1 / 120));
     for (let i = 0; i < n; i++) {
       const h = dt / n;
-      if (!opts.reduce) step(slide, active, 7.5, 0.82, h);
+      // About 0.3 s to settle: a quick UI switch, not a scene change.
+      if (!opts.reduce) step(slide, active, 13, 0.9, h);
       boards.forEach((board, b) => {
         for (const k of board.keys) {
           const landed = b === active && clock >= k.dropAt;
