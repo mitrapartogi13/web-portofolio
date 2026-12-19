@@ -7,6 +7,9 @@ import CtaButton from "./CtaButton";
 import Logo from "./Logo";
 import Nav from "./Nav";
 
+// "MITRA PARTOGI" → "Mitra Partogi", so screen readers do not spell it out.
+const fullName = [site.name.first, site.name.last].map((w) => w[0] + w.slice(1).toLowerCase()).join(" ");
+
 /**
  * Fixed header that slides away on scroll down and returns on scroll up.
  * At the very top it sits clear over the hero; anywhere else it gets a
@@ -40,13 +43,20 @@ export default function Header() {
       {/* Inner wrapper takes the intro drop-in so it never fights the
           hide-on-scroll transform on <header>. */}
       <div className="intro-header flex w-full items-center justify-between" style={{ "--d": "0.15s" } as CSSProperties}>
-        <a href="#hero">
+        <a
+          href="#hero"
+          aria-label={`${fullName}, back to top`}
+          className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
+        >
           <Logo />
         </a>
         <div className="flex items-center gap-[4vw] lg:gap-[3vw]">
           {/* Phones keep just the logo and the CTA. */}
           <Nav className="hidden md:block" />
-          <CtaButton label={site.cta} className="md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw]" />
+          <CtaButton
+            label={site.cta}
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw]"
+          />
         </div>
       </div>
       {/* Reading progress, driven by CSS alone (animation-timeline: scroll()).
