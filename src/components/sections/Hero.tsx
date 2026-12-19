@@ -206,12 +206,13 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Portrait. The lower body dissolves into the backdrop. */}
-        <div aria-hidden className={`${GEO} intro-photo`}>
+        {/* Portrait. The lower body dissolves into the backdrop. The shadow
+            and light layers around it stay hidden from screen readers. */}
+        <div className={`${GEO} intro-photo`}>
           <div ref={imgRef} data-depth="30" className="absolute inset-0 will-change-transform">
             <Image
               src={site.hero.image}
-              alt=""
+              alt="Portrait of Mitra Partogi"
               fill
               priority
               // The portrait is the page's focal point: high quality, and sizes
