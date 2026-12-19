@@ -378,20 +378,20 @@ html.has-cursor .custom-cursor {
 .split-letter {
   display: inline-block;
   transform: translateY(105%);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-reveal) var(--ease-emphasized-decel);
   transition-delay: var(--d, 0s);
 }
 .split-in .split-letter {
   transform: translateY(0);
 }
 
-/* Generic rise-in for cards and rows. */
+/* Generic rise-in for cards and rows: a short fade-up (--rise, 20px). */
 .rise {
   opacity: 0;
-  transform: translateY(var(--rise, 40px));
+  transform: translateY(var(--rise, 20px));
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-reveal) var(--ease-emphasized-decel),
+    transform var(--dur-reveal) var(--ease-emphasized-decel);
   transition-delay: var(--d, 0s);
 }
 .rise.in {
@@ -403,7 +403,7 @@ html.has-cursor .custom-cursor {
 .line-up > span {
   display: block;
   transform: translateY(100%);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-reveal) var(--ease-emphasized-decel);
   transition-delay: var(--d, 0s);
 }
 .line-up.in > span {
@@ -414,7 +414,7 @@ html.has-cursor .custom-cursor {
 .draw {
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-reveal) var(--ease-emphasized-decel);
   transition-delay: var(--d, 0s);
 }
 .draw.in {
@@ -465,4 +465,21 @@ html.has-cursor .custom-cursor {
     opacity: 0;
     transform: translateY(12px);
   }
+}
+
+/* Motion tokens (Material 3 easing). Every animation uses these so the page
+   moves with one rhythm: micro = hover and press, ui = menus and toggles,
+   reveal = content entering on scroll, exit = leaving, hero = the one-time
+   intro. Reveals rise --rise and stagger by --stagger (max ~6 steps). */
+:root {
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --dur-micro: 180ms;
+  --dur-ui: 280ms;
+  --dur-reveal: 560ms;
+  --dur-exit: 200ms;
+  --dur-hero: 900ms;
+  --rise: 20px;
+  --stagger: 60ms;
 }
