@@ -3,21 +3,11 @@
 import type Lenis from "lenis";
 import { prefersReducedMotion } from "@/lib/scroll";
 
-/** Shares the single Lenis instance with sections that need it (snap points). */
+/** Holds the single Lenis instance so sections can scroll through it. */
 let instance: Lenis | null = null;
-const waiters = new Set<(lenis: Lenis) => void>();
 
 export function setLenis(lenis: Lenis | null) {
   instance = lenis;
-  if (lenis) waiters.forEach((w) => w(lenis));
-}
-
-export function onLenis(cb: (lenis: Lenis) => void) {
-  if (instance) cb(instance);
-  waiters.add(cb);
-  return () => {
-    waiters.delete(cb);
-  };
 }
 
 /**
