@@ -16,9 +16,9 @@ export const site = {
     greeting: "Hi there! I'm",
     // Side roles next to the title: one block per role, one string per line.
     side: [
-      ["Front End", "Developer"],
+      ["Software", "Engineer"],
       ["Competitive", "Programmer"],
-      ["DS AI", "Enthusiast"],
+      ["Data & AI", "Builder"],
     ],
     // Cut-out portrait (transparent background); lights are added in CSS.
     // High-res lossless master (3764×6688): next/image encodes it once, so
