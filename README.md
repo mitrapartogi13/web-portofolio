@@ -46,10 +46,12 @@ pnpm build && pnpm start
   its group. One accent colour (#5b5bd6) for years, dots and the timeline line, which fills with
   scroll through CSS `animation-timeline: view()` where supported (drawn full otherwise and for
   reduced motion).
-- Tech Stack is three 3D keyboards, one screen each (`src/components/keyboard/engine.ts`, plain
-  three.js). three.js loads once the page is idle (or when the section is near), frames are drawn only while something
-  moves, and the resolution steps down on slow devices. Without WebGL the same tools show as a list.
-  Keycap mesh and sounds are from Naresh Khatri's MIT-licensed 3d-portfolio; keep
+- Tech Stack is three 3D keyboards in a normal-height section (no pinned scroll;
+  `src/components/keyboard/engine.ts`, plain three.js). Tabs (Web & Backend / AI & ML / Algorithms, arrow keys
+  when focused) switch boards without moving the page. three.js loads once the page is idle (or when the section
+  is near), frames are drawn only while something moves, and the resolution steps down on slow devices. The tools
+  are also a list: shown until the 3D is ready and wherever WebGL is missing (the canvas then takes no room), and
+  kept for screen readers otherwise. Keycap mesh and sounds are from Naresh Khatri's MIT-licensed 3d-portfolio; keep
   `public/keyboard/LICENSE.txt`.
 - Custom cursor (`src/components/CustomCursor.tsx`, mouse only): black outline, thin white inner
   line, clear middle. Arrow → pointing hand on links and buttons, open hand / fist on
