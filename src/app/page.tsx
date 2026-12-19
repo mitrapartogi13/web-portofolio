@@ -20,11 +20,11 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Experience />
         <WhyWorkWithMe />
-        <TechStack />
         <Projects />
+        <Experience />
         <Awards />
+        <TechStack />
         <Trusted />
         {/* <Testimonials /> */}
         {/* <Faq /> */}
