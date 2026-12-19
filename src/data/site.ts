@@ -237,13 +237,14 @@ export const site = {
 
   trusted: {
     title: ["Organizations", "I've Worked With"],
-    // Transparent logos in public/images/logos/. Any number works; they fly past in two waves.
+    // Transparent logos in public/images/logos/, shown in one calm row at equal height.
+    // width / height: the file's own pixel size (keeps the aspect ratio, no layout shift).
     logos: [
-      { name: "ITS", image: "/images/logos/its.webp" },
-      { name: "Schematics ITS", image: "/images/logos/schematics.webp" },
-      { name: "Lab Algoritma dan Pemrograman ITS", image: "/images/logos/lab-alpro.webp" },
-      { name: "BEM ITS", image: "/images/logos/bem-its.webp" },
-      { name: "WANIGO", image: "/images/logos/wanigo.webp" },
+      { name: "ITS", image: "/images/logos/its.webp", width: 640, height: 395 },
+      { name: "Schematics ITS", image: "/images/logos/schematics.webp", width: 544, height: 480 },
+      { name: "Lab Algoritma dan Pemrograman ITS", image: "/images/logos/lab-alpro.webp", width: 254, height: 387 },
+      { name: "BEM ITS", image: "/images/logos/bem-its.webp", width: 110, height: 140 },
+      { name: "WANIGO", image: "/images/logos/wanigo.webp", width: 594, height: 105 },
     ],
   },
 
