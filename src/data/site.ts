@@ -191,7 +191,6 @@ export const site = {
   projects: {
     title: ["Selected", "Projects"],
     intro: "Platforms I have built and maintained: web systems for the ITS student community and for East Java's school admissions, and an AI project on BPJS claims.",
-    filters: ["All", "Web", "AI"],
     // From the CV. href "#" means no public page: the card is shown without a link.
     items: [
       {

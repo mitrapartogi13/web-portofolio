@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import SplitText from "../SplitText";
 
 type Project = (typeof site.projects.items)[number];
-type Filter = (typeof site.projects.filters)[number];
 
 /** The line's head sits this far down the viewport. */
 const HEAD = 0.62;
@@ -21,21 +20,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Interactive timeline. A progress line is drawn by scrolling (its head
  * rides at 62% of the viewport); when it reaches a project's node the node
  * fills with a pulse, the year darkens and the card grows out of the line.
- * Scrolling back reverses it. Nodes are buttons that jump to their project;
- * the filter keeps working and the counter follows the line.
+ * Scrolling back reverses it. Nodes are buttons that jump to their project
+ * and the counter (01 / 03 at the start) follows the line.
  */
 export default function Projects() {
-  const { title, intro, filters, items } = site.projects;
-  const [filter, setFilter] = useState<Filter>("All");
+  const { title, intro, items } = site.projects;
   const trackRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
 
-  const visible = filter === "All" ? items : items.filter((p) => p.category === filter);
-
-  // Scroll-linked line and node activation. Re-subscribes after a filter
-  // change so the new layout is measured straight away.
+  // Scroll-linked line and node activation.
   useEffect(() => {
     const reduce = prefersReducedMotion();
     return subscribeScroll(() => {
@@ -59,9 +54,9 @@ export default function Projects() {
         item.classList.toggle("in", active);
         if (active) on++;
       });
-      if (counterRef.current) counterRef.current.textContent = `${pad(on)} / ${pad(nodes.length)}`;
+      if (counterRef.current) counterRef.current.textContent = `${pad(Math.max(on, 1))} / ${pad(nodes.length)}`;
     });
-  }, [filter]);
+  }, []);
 
   const jumpTo = (el: HTMLElement) => {
     const node = el.querySelector<HTMLElement>(".tl-node");
@@ -79,38 +74,9 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="mt-[8vw] flex items-center justify-between gap-6 md:mt-[5vw] lg:mt-[4vw]">
-        <div
-          role="group"
-          aria-label="Filter projects"
-          className="-mx-[5vw] flex gap-[2.5vw] overflow-x-auto px-[5vw] [scrollbar-width:none] md:gap-[1.5vw] lg:mx-0 lg:gap-[0.8vw] lg:overflow-visible lg:px-0"
-        >
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={cn(
-                "relative h-[10vw] shrink-0 overflow-hidden rounded-full border px-[5vw] text-[3.8vw] transition-colors duration-300 md:h-[6vw] md:px-[3vw] md:text-[2.3vw] lg:h-[3.2vw] lg:px-[1.6vw] lg:text-[1.1vw]",
-                filter === f ? "border-transparent text-paper" : "border-fg/20 hover:border-fg/60",
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "bg-brand absolute inset-0 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  filter === f ? "scale-100" : "scale-0",
-                )}
-              />
-              <span className="relative">{f}</span>
-            </button>
-          ))}
-        </div>
-        <p className="hidden shrink-0 text-[1.25vw] text-fg/60 tabular-nums md:block md:text-[2.2vw] lg:text-[1.25vw]">
-          <span ref={counterRef}>00 / {pad(visible.length)}</span>
-        </p>
-      </div>
+      <p className="mt-[8vw] hidden text-right text-fg/60 tabular-nums md:mt-[5vw] md:block md:text-[2.2vw] lg:mt-[4vw] lg:text-[1.25vw]">
+        <span ref={counterRef}>01 / {pad(items.length)}</span>
+      </p>
 
       <div ref={trackRef} className="relative mt-[12vw] md:mt-[8vw] lg:mt-[6vw]">
         {/* Rail, progress fill and the moving head */}
@@ -130,11 +96,11 @@ export default function Projects() {
         />
 
         <ol className="relative flex flex-col gap-[16vw] md:gap-[10vw] lg:gap-[7vw]">
-          {visible.map((p, i) => (
+          {items.map((p, i) => (
             <TimelineItem
-              key={`${filter}-${p.name}`}
+              key={p.name}
               project={p}
-              index={items.indexOf(p)}
+              index={i}
               side={i % 2 === 0 ? "left" : "right"}
               onJump={jumpTo}
             />
@@ -222,19 +188,27 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <>
       <div
         className="proj-media relative aspect-[2/1] overflow-hidden rounded-[var(--r)] bg-paper [--r:3vw] lg:[--r:1.667vw]"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-        onPointerLeave={() => setHover(false)}
-        onPointerMove={move}
+        onPointerEnter={linked ? (e) => e.pointerType === "mouse" && setHover(true) : undefined}
+        onPointerLeave={linked ? () => setHover(false) : undefined}
+        onPointerMove={linked ? move : undefined}
       >
         <div className="proj-zoom absolute inset-0">
-          <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
-            <Image src={project.image} alt="" fill sizes="(min-width: 768px) 42vw, 80vw" className="object-cover" />
+          {/* Same hover on every card, linked or not: the image grows to 1.03. */}
+          <div className="absolute inset-0 transition-[scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-focus-within:scale-[1.03] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100">
+            <Image
+              src={project.image}
+              alt={`${project.name} screenshot`}
+              fill
+              sizes="(min-width: 768px) 42vw, 80vw"
+              className="object-cover"
+            />
           </div>
         </div>
         <span className="absolute top-[3vw] left-[3vw] rounded-full bg-black/45 px-[3vw] py-[1vw] text-[3.2vw] text-white backdrop-blur-md md:text-[1.8vw] lg:top-[1.2vw] lg:left-[1.2vw] lg:px-[1vw] lg:py-[0.35vw] lg:text-[0.95vw]">
           {project.category}
         </span>
-        {/* Cursor badge (mouse only), linked projects only */}
+        {/* External-link cues (cursor badge, arrow) only where there is a public
+            page; every other hover cue is shared by all cards. */}
         {linked && (
           <span
             ref={badgeRef}
@@ -279,7 +253,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.tags.join("  •  ")}
         </p>
         <div className="relative mt-[4vw] h-px w-full bg-fg/15 md:mt-[2vw] lg:mt-[1.5vw]">
-          <span className="bg-brand absolute inset-0 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+          <span className="bg-brand absolute inset-0 origin-left scale-x-0 transition-[scale] duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-focus-within:scale-x-100 group-hover:scale-x-100 motion-reduce:transition-none" />
         </div>
       </div>
     </>
@@ -292,7 +266,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="block"
+          className="block rounded-[3vw] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg lg:rounded-[1.667vw]"
           aria-label={`${project.name}: ${project.summary} (opens in a new tab)`}
         >
           {body}
