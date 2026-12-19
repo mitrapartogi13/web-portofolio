@@ -68,9 +68,9 @@ export interface Stat {
 
 export const personalInfo = {
   name: "Mitra Partogi",
-  role: "Informatics Programmer & Competitive Programmer",
+  role: "Software Engineer & Competitive Programmer",
   // Shown as the role line under the hero name.
-  roles: ["Software Engineer", "Data Science Enthusiast", "Competitive Programmer"],
+  roles: ["Software Engineer", "Competitive Programmer", "Data & AI"],
   bio: "Mahasiswa Teknik Informatika ITS yang berfokus pada efisiensi algoritma, pemrograman kompetitif, dan eksplorasi sains data untuk memecahkan masalah kompleks.",
   longBio:
     "Saya adalah mahasiswa Teknik Informatika di Institut Teknologi Sepuluh Nopember (ITS) yang memiliki ketertarikan mendalam di bidang pemrograman kompetitif dan sains data. Selain aktif mengeksplorasi algoritma, saya mendedikasikan waktu saya sebagai Asisten Dosen untuk membantu rekan mahasiswa memahami dasar pemrograman, struktur data, hingga sistem operasi. Saya juga berpengalaman dalam merancang soal kompetisi nasional serta mengembangkan sistem kontrol robot otonom.",
@@ -91,7 +91,6 @@ export const personalInfo = {
     github: "https://github.com/mitrapartogi13",
     linkedin: "https://www.linkedin.com/in/mitra-partogi",
     instagram: "https://www.instagram.com/mitrapartogiii._/",
-    twitter: "https://twitter.com",
   },
 };
 
@@ -102,13 +101,6 @@ export const academicTimeline = [
     institution: "Institut Teknologi Sepuluh Nopember (ITS)",
     details:
       "Fokus pada Pemrograman Kompetitif dan Sains Data. IPK saat ini: 3.82/4.00.",
-  },
-  {
-    year: "2021 - 2024",
-    stage: "Pendidikan Menengah Atas - MIPA",
-    institution: "SMAN 15 Surabaya",
-    details:
-      "Nilai Akhir: 92.76/100.00. Aktif sebagai Duta Hemat Energi Jawa Timur (KESDM RI) dan memimpin organisasi kesiswaan.",
   },
 ];
 
@@ -171,24 +163,6 @@ export const achievements: Achievement[] = [
     rank: "Juara 1",
     description:
       "Kompetisi internasional berskala akademik yang menguji ketangkasan logika dan pemecahan masalah.",
-  },
-  {
-    id: "ach-3",
-    title: "Juara 1 Duta Hemat Energi Jawa Timur",
-    organizer: "IIEE, Kementerian ESDM RI, dan APEC",
-    year: "2023",
-    rank: "Juara 1",
-    description:
-      "Diakui atas kontribusi luar biasa dalam inisiatif efisiensi energi dan konservasi di lingkungan sekolah.",
-  },
-  {
-    id: "ach-4",
-    title: "Main Speaker at APEC Youngsters Forum",
-    organizer: "IIEE, KESDM RI, APEC",
-    year: "2023",
-    rank: "Pembicara Utama",
-    description:
-      "Membagikan wawasan mengenai strategi konservasi energi di hadapan para pemimpin muda internasional.",
   },
 ];
 
@@ -264,40 +238,6 @@ export const projects: Project[] = [
     tags: ["C++", "Python", "Computer Vision", "Robot Control"],
     image:
       "https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&q=80&w=800",
-    demoUrl: "#",
-    githubUrl: "#",
-    featured: true,
-  },
-  {
-    id: "p-3",
-    slug: "dhelibels",
-    shortTitle: "DHELIBELS",
-    role: "Pengorganisir gerakan",
-    problem:
-      "Menekan konsumsi listrik operasional sekolah lewat gerakan konservasi energi yang terintegrasi.",
-    approach: [
-      "Langkah-langkah penghematan taktis.",
-      "Kolaborasi tim.",
-      "Edukasi massal tentang konservasi energi.",
-    ],
-    outcome:
-      "Penghematan listrik setara sekitar Rp15 juta dalam kurun waktu 6 bulan.",
-    metric: { value: "±Rp15 jt", label: "dihemat dalam 6 bulan" },
-    pipeline: [
-      "Langkah penghematan",
-      "Kolaborasi tim",
-      "Edukasi massal",
-      "±Rp15 jt / 6 bulan",
-    ],
-    title: "DHELIBELS Energy Efficiency Initiative",
-    category: "Sustainability / Management",
-    description:
-      "Kampanye efisiensi energi yang berhasil memotong biaya listrik operasional hingga belasan juta rupiah.",
-    longDescription:
-      "Mengorganisir gerakan konservasi energi terintegrasi di lingkungan sekolah. Melalui langkah-langkah penghematan taktis, kolaborasi tim, dan edukasi massal, proyek ini berhasil memotong konsumsi listrik sekolah setara dengan sekitar 15 juta rupiah dalam kurun waktu 6 bulan.",
-    tags: ["Data Analysis", "Energy Conservation", "Project Management"],
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
     demoUrl: "#",
     githubUrl: "#",
     featured: true,
