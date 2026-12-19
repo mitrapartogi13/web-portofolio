@@ -22,6 +22,9 @@ const FADE_OUT = `opacity 430ms ${EASE_OUT_CUBIC}`;
  * it does not follow the cursor horizontally. Each newly hovered row's image
  * scales 0 → 1 on top of the stack. The card fades out when the pointer
  * leaves the list but keeps its position, so the next hover glides from there.
+ * That preview needs a mouse (hover + fine pointer) on a wide screen; on
+ * touch, tablet and mobile each row shows its own small thumbnail instead,
+ * which opens the full certificate.
  */
 export default function Awards() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -88,24 +91,40 @@ export default function Awards() {
                 ref={(el) => {
                   rowRefs.current[i] = el;
                 }}
-                className="py-5 lg:py-8"
+                className="flex items-center justify-between gap-[4vw] py-5 lg:py-8"
               >
-                <Reveal as="h3" delay={i * 0.05} className="line-up overflow-clip text-[5.5vw] leading-[1.5] md:text-[3.4vw] lg:text-[1.8vw]">
-                  <span>{item.title}</span>
-                </Reveal>
-                <Reveal as="p" delay={i * 0.05 + 0.08} className="line-up mt-3 overflow-clip text-[3.6vw] leading-[1.5] tracking-[0.025em] text-fg/60 md:text-[2.3vw] lg:text-[1.25vw]">
-                  <span>{item.meta}</span>
-                </Reveal>
+                <div className="min-w-0">
+                  <Reveal as="h3" delay={i * 0.05} className="line-up overflow-clip text-[5.5vw] leading-[1.5] md:text-[3.4vw] lg:text-[1.8vw]">
+                    <span>{item.title}</span>
+                  </Reveal>
+                  <Reveal as="p" delay={i * 0.05 + 0.08} className="line-up mt-3 overflow-clip text-[3.6vw] leading-[1.5] tracking-[0.025em] text-fg/60 md:text-[2.3vw] lg:text-[1.25vw]">
+                    <span>{item.meta}</span>
+                  </Reveal>
+                </div>
+                {/* Inline thumbnail wherever the hover preview is not available */}
+                <a
+                  href={item.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative aspect-[4/3] w-[26vw] shrink-0 overflow-hidden rounded-[2vw] border border-fg/10 bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg md:w-[16vw] md:rounded-[1.2vw] lg:w-[10vw] lg:rounded-[0.8vw] lg:[@media(hover:hover)_and_(pointer:fine)]:hidden"
+                >
+                  <FullPhoto
+                    src={item.image}
+                    alt={`Certificate: ${item.title}, ${item.meta}`}
+                    sizes="(min-width: 1025px) 10vw, (min-width: 768px) 16vw, 26vw"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
               <Reveal delay={i * 0.08} className="draw h-px w-full bg-fg/15" />
             </div>
           ))}
 
-          {/* Preview card (desktop only): fixed at 50vw, springs between rows */}
+          {/* Preview card (desktop with a mouse only): fixed at 50vw, springs between rows */}
           <div
             ref={boxRef}
             aria-hidden
-            className="pointer-events-none absolute top-0 left-[46vw] z-10 hidden opacity-0 lg:block"
+            className="pointer-events-none absolute top-0 left-[46vw] z-10 hidden opacity-0 lg:[@media(hover:hover)_and_(pointer:fine)]:block"
           >
             <div
               ref={cardRef}

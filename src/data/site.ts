@@ -226,6 +226,8 @@ export const site = {
   awards: {
     title: ["Awards and Contest", "Recognition"],
     // From the CV, newest first.
+    // TODO(Mitra): PINGFEST UNS is listed for both 2026 and 2025 with the same certificate image.
+    // Confirm both wins, and add the 2025 certificate if it is a separate one.
     items: [
       { title: "1st Place, Competitive Programming", meta: "2026 - PINGFEST UNS", image: "/images/awards/awards-certif-pingfest.webp" },
       { title: "1st Place, Competitive Programming", meta: "2025 - PINGFEST UNS", image: "/images/awards/awards-certif-pingfest.webp" },
