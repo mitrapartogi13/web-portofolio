@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { site } from "@/data/site";
 import CtaButton from "../CtaButton";
 import Logo from "../Logo";
@@ -77,15 +76,6 @@ export default function Footer() {
               </a>
             </div>
             <div className="flex flex-col items-center gap-4 md:flex-row">
-              <a
-                href={site.cv.href}
-                download
-                className="inline-flex h-[42px] items-center gap-2 rounded-full border border-fg/40 px-5 text-[15px] transition-colors duration-200 hover:bg-fg hover:text-paper"
-              >
-                <Download aria-hidden size={16} strokeWidth={1.75} />
-                {site.cv.label}
-                {site.cv.href.endsWith(".pdf") && <span className="opacity-60">(PDF)</span>}
-              </a>
               <ul className="flex gap-4">
                 {site.footer.socials.map((s) => (
                   <li key={s.label}>

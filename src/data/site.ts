@@ -10,7 +10,6 @@ export const site = {
   email: personalInfo.email,
   location: personalInfo.location,
   cta: "Get in Touch",
-  cv: { label: "Download CV", href: personalInfo.resumeUrl },
 
   hero: {
     // Small line above the name; the name itself comes from `name` above.
