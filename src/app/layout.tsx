@@ -12,9 +12,9 @@ const hostGrotesk = Host_Grotesk({
 
 const SITE_URL = "https://mpartogi.me";
 const title = `${personalInfo.name} — ${personalInfo.role}`;
-// Mirrors site.hero.intro and site.hero.status; kept under ~160 characters for search snippets.
+// Mirrors site.hero.intro; kept under ~160 characters for search snippets.
 const description =
-  "Informatics Engineering student at ITS building web platforms for hundreds of thousands of students and AI tools. Open to software engineering, AI and data roles.";
+  "Informatics Engineering student at ITS building web platforms for hundreds of thousands of students, AI tools for hospital claims, and competitive programming solutions.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
