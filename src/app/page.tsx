@@ -11,7 +11,6 @@ import Projects from "@/components/sections/Projects";
 import TechStack from "@/components/sections/TechStack";
 // import Testimonials from "@/components/sections/Testimonials";
 import Trusted from "@/components/sections/Trusted";
-import WhyWorkWithMe from "@/components/sections/WhyWorkWithMe";
 
 export default function Home() {
   return (
@@ -20,7 +19,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <WhyWorkWithMe />
         <Projects />
         <Experience />
         <Awards />

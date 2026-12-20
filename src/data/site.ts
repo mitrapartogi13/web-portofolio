@@ -114,40 +114,6 @@ export const site = {
     ],
   },
 
-  why: {
-    title: ["Why Work With Me?"],
-    subtitle: "Strong algorithms, shipped to real users",
-    // Short About, built only from facts elsewhere in this file and in portfolio.ts.
-    about:
-      "I study Informatics Engineering at ITS and build front ends that people rely on: the KM ITS student platforms and SPMB Jawa Timur, East Java's school admission system used by hundreds of thousands of students. On the AI side, I built most of the web interface of SENOPATI, a tool that checks BPJS hospital claims. I also take first places in competitive programming contests and work as a teaching assistant for three courses.",
-    // Big numbers under the paragraph; they count up once when scrolled into view.
-    stats: [
-      // academicTimeline in portfolio.ts
-      { value: 3.82, decimals: 2, label: "GPA out of 4.00" },
-      // KM ITS (3) + SPMB Jawa Timur (3), see projects below
-      { value: 6, decimals: 0, label: "Web platforms worked on" },
-      // Data Structures, Operating Systems, Programming Fundamentals
-      { value: 3, decimals: 0, label: "Courses as teaching assistant" },
-    ],
-    cards: [
-      {
-        icon: "trophy",
-        title: "Contest-Tested",
-        text: "I compete in programming contests and set problems for Schematics NPC at ITS, so I reach for the right data structure first.",
-      },
-      {
-        icon: "graduation",
-        title: "Taught, Not Just Learned",
-        text: "Explaining code to students as a teaching assistant made me write code that others can follow.",
-      },
-      {
-        icon: "cpu",
-        title: "From Code to Hardware",
-        text: "Vision and navigation software for Barunastra ITS's autonomous roboboat, in C++ and Python.",
-      },
-    ],
-  },
-
   stack: {
     title: ["Tech Stack", "I've Worked With"],
     text: "Three keyboards, one for each side of my work: the web, mobile and backend apps I ship, the AI and data work behind SENOPATI and my vision projects, and the algorithms and systems I compete in and teach.",
