@@ -3,7 +3,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { site } from "@/data/site";
-import CtaButton from "../CtaButton";
 import { clamp, docTop, easeInOutCubic, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
 
 const work = site.work.images; // files in public/work/
@@ -286,7 +285,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Intro, availability and CV. Kept out of the blended wrapper so the
+          {/* Intro line. Kept out of the blended wrapper so the
               small text stays plain dark grey (a difference blend would make
               it shimmer). On desktop it is narrow enough to stay left of the
               portrait. */}
@@ -300,18 +299,6 @@ export default function Hero() {
             >
               {site.hero.intro}
             </p>
-            <div
-              className="hero-in mt-[5vw] flex items-center gap-[4vw] md:mt-[3vw] md:gap-[3vw] lg:mt-[1.8vw] lg:gap-[1.4vw]"
-              style={{ "--d": "0.24s" } as CSSProperties}
-            >
-              <CtaButton
-                label={site.cv.label}
-                href={site.cv.href}
-                download
-                variant="outline"
-                className="h-[11vw] px-[5.5vw] text-[3.8vw] md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw] lg:h-[max(40px,3vw)] lg:px-[max(20px,1.6vw)] lg:text-[max(13px,1vw)]"
-              />
-            </div>
           </div>
         </div>
       </div>
