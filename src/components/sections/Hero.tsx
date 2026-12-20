@@ -311,11 +311,6 @@ export default function Hero() {
                 variant="outline"
                 className="h-[11vw] px-[5.5vw] text-[3.8vw] md:h-[6vw] md:px-[3.4vw] md:text-[2.2vw] lg:h-[max(40px,3vw)] lg:px-[max(20px,1.6vw)] lg:text-[max(13px,1vw)]"
               />
-              <p className="flex min-w-0 flex-1 items-start gap-[0.6em] text-[3.5vw] leading-[1.4] text-fg/75 md:text-[2.1vw] lg:text-[max(13px,0.95vw)]">
-                {/* Green "available" dot */}
-                <span aria-hidden className="mt-[0.45em] size-[0.55em] shrink-0 rounded-full bg-[#1a7f4b]" />
-                {site.hero.status}
-              </p>
             </div>
           </div>
         </div>
