@@ -57,14 +57,13 @@ pnpm build && pnpm start
   kept for screen readers otherwise. Keycap mesh and sounds are from Naresh Khatri's MIT-licensed 3d-portfolio; keep
   `public/keyboard/LICENSE.txt`.
 - Organizations (`Trusted.tsx`) is a plain row of logos: grey by default, full colour on hover.
-- About (`WhyWorkWithMe.tsx`) is a short paragraph, three numbers that count up once, and three cards.
 - Custom cursor (`src/components/CustomCursor.tsx`, mouse only): black outline, thin white inner
   line, clear middle. Arrow → pointing hand on links and buttons, open hand / fist on
   `[data-cursor="grab"]`, press squish and a small tilt with speed. Touch keeps native behaviour.
 - `prefers-reduced-motion`: no Lenis, no wall drift, no scroll scaling, text shown immediately.
 
 ```
-src/components/sections/   Hero, WhyWorkWithMe (About), Projects, Experience, Awards, TechStack, Trusted,
+src/components/sections/   Hero, Projects, Experience, Awards, TechStack, Trusted,
                            Testimonials, Faq, Footer
 src/components/            Header, CtaButton, Logo, SplitText, Reveal, SmoothScroll, InViewObserver
 src/lib/                   scroll engine, Lenis bridge, utils
