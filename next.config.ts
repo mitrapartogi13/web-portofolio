@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   // Single-page layout: old routes point at their section.
   async redirects() {
     return [
-      { source: "/about", destination: "/#why", permanent: false },
+      { source: "/about", destination: "/", permanent: false },
       { source: "/projects", destination: "/#projects", permanent: false },
       { source: "/projects/:slug", destination: "/#projects", permanent: false },
       { source: "/contact", destination: "/#contact", permanent: false },
