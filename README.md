@@ -35,7 +35,7 @@ pnpm build && pnpm start
 - Headings and reveals are server components; a single `InViewObserver` adds the reveal classes.
 - Light theme ("Cool Mist") tokens in `globals.css`: `fg` #0f1419 (text, lines, accent fills), `base` #f1f3f6 (sections),
   `paper` #ffffff (raised surfaces and cards), `wall` #dfe3ea (behind the hero card). `bg-brand` is the accent fill.
-- Hero: the name, intro line, status and CV button are real HTML and rise in with a CSS animation
+- Hero: the name and intro line are real HTML and rise in with a CSS animation
   (600ms, no waiting for the photo); the portrait fades in as soon as it loads. On tablet and desktop the
   hero card shrinks from 1 to 0.6 over 1.5 screens to uncover the wall of shots; phones and reduced motion
   get a plain one-screen hero. The header turns frosted once you leave the top and has a section menu.
@@ -58,7 +58,6 @@ pnpm build && pnpm start
   `public/keyboard/LICENSE.txt`.
 - Organizations (`Trusted.tsx`) is a plain row of logos: grey by default, full colour on hover.
 - About (`WhyWorkWithMe.tsx`) is a short paragraph, three numbers that count up once, and three cards.
-- CV: `personalInfo.resumeUrl` points to `public/cv-mitra-partogi.pdf`; add that file before publishing.
 - Custom cursor (`src/components/CustomCursor.tsx`, mouse only): black outline, thin white inner
   line, clear middle. Arrow → pointing hand on links and buttons, open hand / fist on
   `[data-cursor="grab"]`, press squish and a small tilt with speed. Touch keeps native behaviour.
