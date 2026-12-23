@@ -44,8 +44,6 @@ export default function Experience() {
     const reduce = prefersReducedMotion();
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    let top = 0;
-    let measuredAt = -1;
     let u = 0; // item progress inside the year, 0..STEPS
     let reel = 0; // reel position (unbounded; frame i is centred at reel ≡ i)
     let target = 0;
@@ -155,12 +153,8 @@ export default function Experience() {
       const section = sectionRef.current;
       if (!section) return;
       const vh = window.innerHeight;
-      const vw = window.innerWidth;
-      if (measuredAt !== vw) {
-        top = docTop(section);
-        measuredAt = vw;
-      }
-      // Curved band rising over the hero (unchanged).
+      const top = docTop(section);
+      // Curved band rising over the About section.
       const pb = clamp((y - (top - vh)) / (1.08 * vh));
       if (bandRef.current) {
         bandRef.current.style.transform = `translateY(${-0.35 * vh * pb}px)`;
@@ -289,6 +283,7 @@ export default function Experience() {
       addPoints();
     });
     window.addEventListener("resize", addPoints);
+    document.fonts.ready.then(addPoints); // the text above may have changed height
 
     return () => {
       cancelAnimationFrame(raf);
