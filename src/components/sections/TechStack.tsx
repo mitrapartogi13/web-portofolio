@@ -206,7 +206,7 @@ export default function TechStack() {
 
   return (
     <section id="stack" className="relative bg-base">
-      <div className="px-[5vw] pt-[15vw] md:w-[85vw] lg:w-[60vw] lg:px-[4vw] lg:pt-[6vw]">
+      <div className="px-[5vw] pt-[30vh] md:w-[85vw] lg:w-[60vw] lg:px-[4vw] lg:pt-[30vh]">
         <SplitText lines={site.stack.title} className="text-[9vw] leading-[1.2] md:text-[7vw] lg:text-[5.5vw]" />
         <Reveal
           as="p"
