@@ -27,6 +27,8 @@ const mod = (i: number) => ((i % N) + N) % N;
  *   or a click on a tilted side frame. The reel follows a spring.
  * - Each year has its own accent (glow, rail, dots, outlined watermark);
  *   the centre frame tilts towards the cursor with a soft sheen.
+ * - Sizes use --u (.xp-stage in globals.css): 1vw, or less on a low screen,
+ *   so the title and the whole card always fit.
  */
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,10 +54,8 @@ export default function Experience() {
     // Cursor tilt (deg) and sheen, eased towards their targets.
     const tilt = { x: 0, y: 0, g: 0, tx: 0, ty: 0, tg: 0, gx: 50, gy: 50 };
 
-    const spacing = () => {
-      const vw = window.innerWidth;
-      return (vw >= 1025 ? 0.68 : vw >= 768 ? 0.8 : 0.82) * vw;
-    };
+    // Frames sit one frame width apart; on desktop a little closer.
+    const spacing = () => (frameRefs.current[0]?.offsetWidth ?? 0) * (window.innerWidth >= 1025 ? 0.92 : 1);
 
     const paint = () => {
       const space = spacing();
@@ -154,8 +154,8 @@ export default function Experience() {
     const unsubscribe = subscribeScroll((y) => {
       const section = sectionRef.current;
       if (!section) return;
-      const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const vw = window.innerWidth;
       if (measuredAt !== vw) {
         top = docTop(section);
         measuredAt = vw;
@@ -319,10 +319,10 @@ export default function Experience() {
         <div ref={bandRef} className="absolute inset-0 bg-paper [clip-path:ellipse(150%_100%_at_50%_100%)]" />
       </div>
 
-      <div className="sticky top-0 z-[3] flex h-screen flex-col items-center justify-center gap-[6vw] overflow-hidden bg-paper md:gap-[4vw] lg:gap-[2.2vw]">
+      <div className="xp-stage sticky top-0 z-[3] flex h-screen flex-col items-center justify-center gap-[calc(6*var(--u))] overflow-hidden bg-paper md:gap-[calc(3*var(--u))] lg:gap-[calc(1.6*var(--u))]">
         <SplitText
           lines={site.experience.title}
-          className="text-center text-[9vw] leading-[1.3] md:text-[6.5vw] lg:text-[5vw]"
+          className="text-center text-[calc(9*var(--u))] leading-[1.25] md:text-[calc(6*var(--u))] lg:text-[calc(3.8*var(--u))]"
         />
 
         {/* The reel: swipe / drag sideways, arrow keys, or click a side frame */}
@@ -341,7 +341,7 @@ export default function Experience() {
           }}
           className="xp-reel relative w-full touch-pan-y select-none [perspective:1800px] focus-visible:outline-none"
         >
-          <div className="relative mx-auto w-[82vw] [transform-style:preserve-3d] md:w-[80vw] lg:w-[74vw]">
+          <div className="relative mx-auto w-[calc(82*var(--u))] [transform-style:preserve-3d] md:w-[calc(80*var(--u))] lg:w-[calc(74*var(--u))]">
             {years.map((year, i) => (
               <div
                 key={year.year}
@@ -356,15 +356,15 @@ export default function Experience() {
                     ...(i === 0
                       ? {}
                       : {
-                          transform: `translate3d(${wrap(i) * 68}vw,0,-220px) rotateY(${wrap(i) > 0 ? -38 : 38}deg) scale(0.86)`,
+                          transform: `translate3d(${wrap(i) * 92}%,0,-220px) rotateY(${wrap(i) > 0 ? -38 : 38}deg) scale(0.86)`,
                           opacity: Math.abs(wrap(i)) > 1 ? 0 : 0.65,
                         }),
                   } as CSSProperties
                 }
               >
-                <div className="xp-card relative overflow-hidden rounded-[4vw] border p-[5vw] md:rounded-[3vw] md:p-[3.5vw] lg:rounded-[1.8vw] lg:p-[2.4vw]">
+                <div className="xp-card relative overflow-hidden rounded-[calc(4*var(--u))] border p-[calc(5*var(--u))] md:rounded-[calc(3*var(--u))] md:p-[calc(3.5*var(--u))] lg:rounded-[calc(1.8*var(--u))] lg:p-[calc(2.2*var(--u))]">
                   {/* Outlined watermark year */}
-                  <span aria-hidden className="xp-watermark pointer-events-none absolute -top-[2.5vw] -right-[3vw] text-[23vw] leading-none tracking-[-0.04em] md:-top-[3vw] md:text-[22vw] lg:-top-[2.4vw] lg:-right-[1vw] lg:text-[12vw]">
+                  <span aria-hidden className="xp-watermark pointer-events-none absolute -top-[calc(2.5*var(--u))] -right-[calc(3*var(--u))] text-[calc(23*var(--u))] leading-none tracking-[-0.04em] md:-top-[calc(3*var(--u))] md:text-[calc(22*var(--u))] lg:-top-[calc(2.4*var(--u))] lg:-right-[calc(1*var(--u))] lg:text-[calc(12*var(--u))]">
                     {year.year}
                   </span>
                   <YearFrame year={year} />
@@ -377,7 +377,7 @@ export default function Experience() {
                     tabIndex={-1}
                     onClick={() => goRef.current(Math.round(wrap(i - active)))}
                     aria-label={`Show ${year.year}`}
-                    className="absolute inset-0 z-10 cursor-pointer rounded-[4vw] md:rounded-[3vw] lg:rounded-[1.8vw]"
+                    className="absolute inset-0 z-10 cursor-pointer rounded-[calc(4*var(--u))] md:rounded-[calc(3*var(--u))] lg:rounded-[calc(1.8*var(--u))]"
                   />
                 )}
               </div>
@@ -385,7 +385,7 @@ export default function Experience() {
           </div>
         </div>
 
-        <p aria-hidden className="flex items-center gap-[2vw] text-[3.4vw] text-fg/55 md:text-[2vw] lg:gap-[0.6vw] lg:text-[0.9vw]">
+        <p aria-hidden className="flex items-center gap-[calc(2*var(--u))] text-[calc(3.4*var(--u))] text-fg/55 md:text-[calc(2*var(--u))] lg:gap-[calc(0.6*var(--u))] lg:text-[calc(0.9*var(--u))]">
           <span className="xp-hint">←</span> Swipe to change year <span className="xp-hint xp-hint-r">→</span>
         </p>
       </div>
@@ -402,39 +402,39 @@ function YearFrame({ year }: { year: (typeof years)[number] }) {
   const n: number = year.items.length;
   return (
     <div className="relative z-[1]">
-      <p className="xp-year mb-[5vw] text-[10vw] leading-none tracking-[-0.02em] tabular-nums md:mb-[3vw] md:text-[7vw] lg:mb-[1.8vw] lg:text-[3.6vw]">
+      <p className="xp-year mb-[calc(5*var(--u))] text-[calc(10*var(--u))] leading-none tracking-[-0.02em] tabular-nums md:mb-[calc(3*var(--u))] md:text-[calc(7*var(--u))] lg:mb-[calc(1.4*var(--u))] lg:text-[calc(3.2*var(--u))]">
         {year.year}
       </p>
 
-      <div className="flex flex-col gap-[5vw] md:gap-[3vw] lg:flex-row lg:gap-[3vw]">
+      <div className="flex flex-col gap-[calc(5*var(--u))] md:gap-[calc(3*var(--u))] lg:flex-row lg:gap-[calc(3*var(--u))]">
         {/* Index with progress rail */}
-        <div className="relative [--xp-row:13vw] md:[--xp-row:7vw] lg:w-[21vw] lg:shrink-0 lg:[--xp-row:4.6vw]">
+        <div className="relative [--xp-row:calc(13*var(--u))] md:[--xp-row:calc(7.6*var(--u))] lg:w-[calc(23*var(--u))] lg:shrink-0 lg:[--xp-row:calc(4.3*var(--u))]">
           <div
             aria-hidden
-            className="absolute top-[2.4vw] left-[3.5px] w-[3px] rounded-full bg-fg/15 md:top-[1.2vw] lg:top-[1.25vw]"
+            className="absolute top-[calc(2.4*var(--u))] left-[3.5px] w-[3px] rounded-full bg-fg/15 md:top-[calc(1.5*var(--u))] lg:top-[calc(1.1*var(--u))]"
             style={{ height: `calc(${n - 1} * var(--xp-row))` }}
           />
           <div
             data-rail
             aria-hidden
-            className="xp-rail absolute top-[2.4vw] left-[3.5px] w-[3px] origin-top rounded-full md:top-[1.2vw] lg:top-[1.25vw]"
+            className="xp-rail absolute top-[calc(2.4*var(--u))] left-[3.5px] w-[3px] origin-top rounded-full md:top-[calc(1.5*var(--u))] lg:top-[calc(1.1*var(--u))]"
             style={{ height: `calc(${n - 1} * var(--xp-row))`, transform: "scaleY(0)" }}
           />
           <ol className="flex flex-col">
             {year.items.map((item, k) => (
-              <li key={item.name} className="relative flex h-[var(--xp-row)] items-center gap-[4vw] md:gap-[1.6vw] lg:gap-[1.2vw]">
+              <li key={item.name} className="relative flex h-[var(--xp-row)] items-center gap-[calc(4*var(--u))] md:gap-[calc(1.6*var(--u))] lg:gap-[calc(1.2*var(--u))]">
                 <span
                   data-dot
                   aria-hidden
                   className={cn(
-                    "xp-dot -mt-[5.5vw] size-2.5 shrink-0 rounded-full border md:-mt-[3.4vw] lg:-mt-[1.4vw]",
+                    "xp-dot -mt-[calc(5.5*var(--u))] size-2.5 shrink-0 rounded-full border md:-mt-[calc(3.4*var(--u))] lg:-mt-[calc(1.4*var(--u))]",
                     k === 0 && "on",
                   )}
                 />
                 {/* One line each: rows have a fixed height for the rail. */}
                 <div className="min-w-0">
-                  <h3 className="truncate text-[4.6vw] leading-[1.4] md:text-[3.2vw] lg:text-[1.4vw]">{item.name}</h3>
-                  <p className="truncate text-[3.6vw] leading-[1.5] text-fg/70 md:text-[2.3vw] lg:text-[0.95vw]">
+                  <h3 className="truncate text-[calc(4.3*var(--u))] leading-[1.4] md:text-[calc(3.2*var(--u))] lg:text-[calc(1.4*var(--u))]">{item.name}</h3>
+                  <p className="truncate text-[max(11px,calc(3.2*var(--u)))] leading-[1.5] text-fg/70 md:text-[max(11px,calc(2.3*var(--u)))] lg:text-[max(11px,calc(0.95*var(--u)))]">
                     {item.tags.join("  •  ")}
                   </p>
                 </div>
@@ -444,7 +444,7 @@ function YearFrame({ year }: { year: (typeof years)[number] }) {
         </div>
 
         {/* Stacked previews */}
-        <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[3vw] md:aspect-[16/10] md:rounded-[2vw] lg:aspect-[16/9] lg:rounded-[1.2vw]">
+        <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[calc(3*var(--u))] md:aspect-[2/1] md:rounded-[calc(2*var(--u))] lg:aspect-[16/9] lg:rounded-[calc(1.2*var(--u))]">
           {year.items.map((item, k) => (
             <div
               key={item.name}
