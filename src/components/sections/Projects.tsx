@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { hasLink } from "@/data/portfolio";
 import { site } from "@/data/site";
 import { scrollToY } from "@/lib/lenis";
-import { clamp, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
+import { clamp, lerp, prefersReducedMotion, subscribeScroll } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import SplitText from "../SplitText";
 
@@ -15,52 +15,128 @@ type Filter = (typeof site.projects.filters)[number];
 
 /** The line's head sits this far down the viewport. */
 const HEAD = 0.62;
+/** Points measured along the line, to find its length and x at a given height. */
+const SAMPLES = 240;
 const pad = (n: number) => String(n).padStart(2, "0");
 
+type Point = readonly [x: number, y: number];
+
+/** A smooth line through the points. Every tangent is vertical, so it only ever runs downwards. */
+const curve = (pts: readonly Point[]) =>
+  pts.reduce((d, [x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    const [px, py] = pts[i - 1];
+    const mid = (y - py) * 0.5;
+    return `${d}C${px} ${py + mid} ${x} ${y - mid} ${x} ${y}`;
+  }, "");
+
 /**
- * Interactive timeline. A progress line is drawn by scrolling (its head
- * rides at 62% of the viewport); when it reaches a project's node the node
- * fills with a pulse, the year darkens and the card grows out of the line.
- * Scrolling back reverses it. Nodes are buttons that jump to their project;
- * the filter keeps working and the counter follows the line.
+ * Interactive timeline on a winding line. From tablet up the line swings to
+ * the free side of every card and crosses over in the gaps; on phones it
+ * weaves down the left margin. It is built from the real position of the
+ * nodes, so it fits any screen and any filter. Scrolling draws it (its head
+ * rides at 62% of the viewport) and scrolling back takes it away. Cards open
+ * as the head reaches them; nodes are buttons that jump to their project.
  */
 export default function Projects() {
   const { title, intro, filters, items } = site.projects;
   const [filter, setFilter] = useState<Filter>("All");
   const trackRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<SVGPathElement>(null);
+  const fillRef = useRef<SVGPathElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
 
   const visible = filter === "All" ? items : items.filter((p) => p.category === filter);
 
-  // Scroll-linked line and node activation. Re-subscribes after a filter
-  // change so the new layout is measured straight away.
+  // Builds the line, then follows the scroll. Runs again after a filter
+  // change; a resize only rebuilds the line.
   useEffect(() => {
+    const track = trackRef.current;
+    const rail = railRef.current;
+    const fill = fillRef.current;
+    const tip = tipRef.current;
+    if (!track || !rail || !fill || !tip) return;
     const reduce = prefersReducedMotion();
-    return subscribeScroll(() => {
-      const track = trackRef.current;
-      if (!track) return;
-      const r = track.getBoundingClientRect();
-      const reach = clamp(window.innerHeight * HEAD - r.top, 0, r.height);
-      if (fillRef.current) fillRef.current.style.transform = `scaleY(${r.height ? reach / r.height : 0})`;
-      if (tipRef.current) {
-        tipRef.current.style.transform = `translate3d(-50%, ${reach}px, 0) translateY(-50%)`;
-        tipRef.current.style.opacity = reach > 0 && reach < r.height ? "1" : "0";
+
+    let height = 0;
+    let total = 0;
+    let marks: { el: HTMLElement; top: number; node: number }[] = [];
+    let table: { x: number; y: number; s: number }[] = [];
+
+    const draw = () => {
+      if (!table.length) return;
+      const reach = clamp(window.innerHeight * HEAD - track.getBoundingClientRect().top, 0, height);
+      // y grows along the whole line, so its height gives the length by bisection.
+      let lo = 0;
+      let hi = table.length - 1;
+      while (hi - lo > 1) {
+        const m = (lo + hi) >> 1;
+        if (table[m].y <= reach) lo = m;
+        else hi = m;
       }
+      const a = table[lo];
+      const b = table[hi];
+      const t = clamp((reach - a.y) / (b.y - a.y || 1));
+      fill.style.strokeDashoffset = String(total - lerp(a.s, b.s, t));
+      tip.style.transform = `translate3d(${lerp(a.x, b.x, t)}px, ${reach}px, 0) translate(-50%, -50%)`;
+      tip.style.opacity = reach > 0 && reach < height ? "1" : "0";
 
       let on = 0;
-      const nodes = track.querySelectorAll<HTMLElement>("[data-node]");
-      nodes.forEach((item) => {
-        const node = item.querySelector<HTMLElement>(".tl-node");
-        if (!node) return;
-        const nr = node.getBoundingClientRect();
-        const active = reduce || reach >= nr.top + nr.height / 2 - r.top;
-        item.classList.toggle("in", active);
+      for (const m of marks) {
+        const active = reduce || reach >= m.node;
+        m.el.classList.toggle("in", reduce || reach >= m.top);
+        m.el.classList.toggle("on", active);
         if (active) on++;
+      }
+      if (counterRef.current) counterRef.current.textContent = `${pad(on)} / ${pad(marks.length)}`;
+    };
+
+    const build = () => {
+      const box = track.getBoundingClientRect();
+      if (!box.width) return;
+      height = box.height;
+      const wide = window.innerWidth >= 768;
+      const nodes: Point[] = [];
+      marks = [...track.querySelectorAll<HTMLElement>("[data-node]")].map((el) => {
+        const n = el.querySelector<HTMLElement>(".tl-node")!.getBoundingClientRect();
+        const x = n.left + n.width / 2 - box.left;
+        const y = n.top + n.height / 2 - box.top;
+        nodes.push([x, y]);
+        return { el, top: el.offsetTop, node: y };
       });
-      if (counterRef.current) counterRef.current.textContent = `${pad(on)} / ${pad(nodes.length)}`;
-    });
+      const start = wide ? box.width / 2 : nodes[0]?.[0] ?? 0;
+      const stops: Point[] = [[start, 0], ...nodes, [start, height]];
+      const pts: Point[] = [stops[0]];
+      for (let i = 1; i < stops.length; i++) {
+        // Phones: extra bends between two nodes, alternating around the margin.
+        const [x0, y0] = stops[i - 1];
+        const [x1, y1] = stops[i];
+        const bends = wide ? 0 : Math.floor((y1 - y0) / (box.width * 0.34) / 2) * 2;
+        for (let b = 1; b <= bends; b++)
+          pts.push([lerp(x0, x1, 0.5) + (b % 2 ? 1 : -1) * box.width * 0.032, y0 + ((y1 - y0) * b) / (bends + 1)]);
+        pts.push(stops[i]);
+      }
+      const d = curve(pts);
+      rail.setAttribute("d", d);
+      fill.setAttribute("d", d);
+      total = fill.getTotalLength();
+      fill.style.strokeDasharray = `${total} ${total}`;
+      table = Array.from({ length: SAMPLES + 1 }, (_, i) => {
+        const s = (total * i) / SAMPLES;
+        const { x, y } = fill.getPointAtLength(s);
+        return { x, y, s };
+      });
+      draw();
+    };
+
+    const ro = new ResizeObserver(build);
+    ro.observe(track);
+    const off = subscribeScroll(draw);
+    return () => {
+      ro.disconnect();
+      off();
+    };
   }, [filter]);
 
   const jumpTo = (el: HTMLElement) => {
@@ -113,23 +189,18 @@ export default function Projects() {
       </div>
 
       <div ref={trackRef} className="relative mt-[12vw] md:mt-[8vw] lg:mt-[6vw]">
-        {/* Rail, progress fill and the moving head */}
-        <div aria-hidden className="absolute inset-y-0 left-[3vw] w-[2px] -translate-x-1/2 bg-fg/12 md:left-1/2" />
-        {/* Initial scale inline: a `scale-y-0` class sets the separate CSS
-            `scale` property, which would pin the fill at 0 height. */}
-        <div
-          ref={fillRef}
-          aria-hidden
-          className="absolute inset-y-0 left-[3vw] w-[2px] -translate-x-1/2 origin-top bg-fg md:left-1/2"
-          style={{ transform: "scaleY(0)" }}
-        />
+        {/* The line, its drawn part and the moving head */}
+        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none">
+          <path ref={railRef} className="stroke-fg/12" strokeWidth="2" />
+          <path ref={fillRef} className="stroke-fg" strokeWidth="3" strokeLinecap="round" strokeDasharray="0 1" />
+        </svg>
         <div
           ref={tipRef}
           aria-hidden
-          className="absolute top-0 left-[3vw] z-20 size-3 rounded-full bg-fg opacity-0 shadow-[0_0_0_6px_rgb(15_20_25/0.1)] transition-opacity duration-300 md:left-1/2"
+          className="absolute top-0 left-0 z-20 size-3.5 rounded-full bg-fg opacity-0 shadow-[0_0_0_6px_rgb(15_20_25/0.1)] transition-opacity duration-300"
         />
 
-        <ol className="relative flex flex-col gap-[16vw] md:gap-[10vw] lg:gap-[7vw]">
+        <ol className="relative flex flex-col gap-[16vw] md:gap-[13vw] lg:gap-[9vw]">
           {visible.map((p, i) => (
             <TimelineItem
               key={`${filter}-${p.name}`}
@@ -164,25 +235,28 @@ function TimelineItem({
       ref={itemRef}
       data-node
       data-side={side}
-      className="tl-item proj group/item relative grid grid-cols-[6vw_1fr] items-start gap-x-[4vw] md:grid-cols-[1fr_8vw_1fr] md:gap-x-0"
+      className="tl-item proj group/item relative grid grid-cols-[6vw_1fr] items-start gap-x-[4vw] md:grid-cols-[44%_1fr_44%] md:items-center md:gap-x-0"
     >
-      {/* Node on the rail (a real button: jumps to this project) */}
+      {/* Node on the line (a real button: jumps to this project) */}
       <button
         type="button"
         aria-label={`Go to ${project.name}`}
         onClick={() => itemRef.current && onJump(itemRef.current)}
-        className="col-start-1 row-start-1 mt-[3vw] justify-self-center md:col-start-2 md:mt-[1.6vw] lg:mt-[1.2vw]"
+        className={cn(
+          "absolute top-[5vw] left-[3vw] z-10 -translate-x-1/2 -translate-y-1/2 md:top-1/2",
+          left ? "md:left-[62%]" : "md:left-[38%]",
+        )}
       >
         <span className="tl-node relative z-10 grid size-[4.5vw] place-items-center rounded-full border border-fg/25 bg-base transition-[border-color,transform] duration-500 group-hover/item:scale-125 md:size-[2.2vw] lg:size-[1.4vw]">
           <span className="tl-dot block size-[45%] rounded-full bg-fg" />
         </span>
       </button>
 
-      {/* Year + category on the far side of the rail (tablet and up) */}
+      {/* Year + category on the far side of the line (tablet and up) */}
       <div
         className={cn(
-          "tl-side row-start-1 hidden md:block md:mt-[0.6vw] lg:mt-[0.2vw]",
-          left ? "md:col-start-3 md:pl-[3vw]" : "md:col-start-1 md:pr-[3vw] md:text-right",
+          "tl-side row-start-1 hidden md:block",
+          left ? "md:col-start-3 md:pl-[10vw]" : "md:col-start-1 md:pr-[10vw] md:text-right",
         )}
       >
         <p className="tl-year text-[9vw] leading-none tracking-[-0.02em] tabular-nums lg:text-[5.5vw]">{project.year}</p>
@@ -194,7 +268,7 @@ function TimelineItem({
       <div
         className={cn(
           "tl-card col-start-2 row-start-1",
-          left ? "md:col-start-1 md:pr-[3vw]" : "md:col-start-3 md:pl-[3vw]",
+          left ? "md:col-start-1" : "md:col-start-3",
         )}
       >
         <p className="mb-[3vw] text-[3.6vw] text-fg/60 tabular-nums md:hidden">

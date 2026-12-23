@@ -197,8 +197,8 @@ html.lenis body {
   transform: none;
 }
 
-/* Projects timeline. `.in` is toggled by Projects.tsx when the progress
-   line reaches an item's node (and removed when it scrolls back). */
+/* Projects timeline, toggled by Projects.tsx as the line is drawn and undone:
+   `.in` when it reaches the top of an item (card), `.on` at its node. */
 .tl-card {
   opacity: 0;
   transform: translate3d(var(--tl-x), 32px, 0);
@@ -348,10 +348,10 @@ html.has-cursor .custom-cursor {
   transform: scale(0);
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.tl-item.in .tl-dot {
+.tl-item.on .tl-dot {
   transform: scale(1);
 }
-.tl-item.in .tl-node {
+.tl-item.on .tl-node {
   border-color: var(--color-fg);
 }
 .tl-node::after {
@@ -362,7 +362,7 @@ html.has-cursor .custom-cursor {
   border: 1px solid var(--color-fg);
   opacity: 0;
 }
-.tl-item.in .tl-node::after {
+.tl-item.on .tl-node::after {
   animation: tl-pulse 0.9s ease-out;
 }
 @keyframes tl-pulse {
@@ -379,14 +379,14 @@ html.has-cursor .custom-cursor {
   color: rgb(15 20 25 / 0.14);
   transition: color 0.6s ease;
 }
-.tl-item.in .tl-year {
+.tl-item.on .tl-year {
   color: var(--color-fg);
 }
 .tl-side {
   opacity: 0.6;
   transition: opacity 0.6s ease;
 }
-.tl-item.in .tl-side {
+.tl-item.on .tl-side {
   opacity: 1;
 }
 
@@ -454,7 +454,7 @@ html.has-cursor .custom-cursor {
   .intro-header {
     transition: none !important;
   }
-  .tl-item.in .tl-node::after {
+  .tl-item.on .tl-node::after {
     animation: none;
   }
   .tl-card,
