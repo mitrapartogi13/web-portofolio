@@ -91,28 +91,6 @@ export const site = {
     ],
   },
 
-  why: {
-    title: ["Why Work With Me?"],
-    subtitle: "Algorithms first, everything else on top",
-    cards: [
-      {
-        icon: "trophy",
-        title: "Proven Problem Solving",
-        text: "First place at PINGFEST 2025 competitive programming and the International Brain Challenge 2024.",
-      },
-      {
-        icon: "graduation",
-        title: "Taught, Not Just Learned",
-        text: "Teaching assistant for Data Structures, Operating Systems and Programming Fundamentals at ITS.",
-      },
-      {
-        icon: "cpu",
-        title: "From Code to Hardware",
-        text: "Built vision and navigation control for Barunastra ITS's autonomous roboboat in C++ and Python.",
-      },
-    ],
-  },
-
   stack: {
     title: ["Tech Stack", "I've Worked With"],
     text: "Three keyboards, one for each side of my work: the web platforms I ship, the AI and data work behind SENOPATI and my vision projects, and the algorithms and systems I compete in and teach.",
