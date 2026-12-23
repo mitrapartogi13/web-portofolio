@@ -37,8 +37,11 @@ pnpm build && pnpm start
   `paper` #ffffff (raised surfaces and cards), `wall` #dfe3ea (behind the hero card). `bg-brand` is the accent fill.
 - Hero load sequence: `<html data-intro>` goes `wait → photo → text`;
   the portrait fades in first, then the title letters, side lines and header follow.
-- Selected Projects is a scroll-driven timeline: the line's head sits at 62% of the viewport and
-  toggles `.in` on each item as it passes the node; nodes are buttons that jump to their project.
+- About is one paragraph (`site.about.text`) whose words darken as it is scrolled through.
+- Selected Projects is a scroll-driven timeline on a winding line, built from the real position of the nodes
+  (phones: a small weave in the left margin). The line's head sits at 62% of the viewport; an item gets `.in` when
+  the head reaches its top and `.on` at its node. Nodes are buttons that jump to their project.
+- Experience sizes use `--u` (`.xp-stage`): 1vw, or less on a low screen, so the whole card always fits.
 - Experience is a looping film reel of years, newest first (`site.experience.years`). Vertical
   scroll plays the items of the year on screen (list rail + stacked cards), then moves on. Years
   change by swipe / drag, horizontal trackpad scroll, arrow keys or a click on a side frame; the
@@ -55,7 +58,7 @@ pnpm build && pnpm start
 - `prefers-reduced-motion`: no Lenis, no wall drift, no scroll scaling, text shown immediately.
 
 ```
-src/components/sections/   Hero, Experience, WhyWorkWithMe, TechStack, Projects, Awards, Trusted,
+src/components/sections/   Hero, About, Experience, TechStack, Projects, Awards, Trusted,
                            Testimonials, Faq, Footer
 src/components/            Header, CtaButton, Logo, SplitText, Reveal, SmoothScroll, InViewObserver
 src/lib/                   scroll engine, Lenis bridge, utils
