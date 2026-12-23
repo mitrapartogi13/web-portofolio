@@ -41,6 +41,11 @@ export const site = {
     ],
   },
 
+  about: {
+    title: ["About Me"],
+    text: "I'm a front-end developer working with Next.js, React and TypeScript. I also do competitive programming, and I like building with AI and machine learning.",
+  },
+
   experience: {
     title: ["Experience"],
     // From the CV (work + organisations), grouped by start year, newest first.

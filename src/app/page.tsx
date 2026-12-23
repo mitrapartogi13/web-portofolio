@@ -2,6 +2,7 @@ import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import InViewObserver from "@/components/InViewObserver";
 import SmoothScroll from "@/components/SmoothScroll";
+import About from "@/components/sections/About";
 import Awards from "@/components/sections/Awards";
 // import Faq from "@/components/sections/Faq";
 import Footer from "@/components/sections/Footer";
@@ -20,6 +21,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <About />
         <Experience />
         <WhyWorkWithMe />
         <TechStack />
